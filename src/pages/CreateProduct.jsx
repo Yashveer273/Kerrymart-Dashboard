@@ -1,0 +1,433 @@
+// src/pages/CreateProduct.jsx
+import React, { useState, useMemo, useEffect } from "react";
+import BasicInfoForm from "../components/product/BasicInfoForm";
+import ColorTabs from "../components/product/ColorTabs";
+import VariationDetailsForm from "../components/product/VariationDetailsForm";
+import SeoForm from "../components/product/SeoForm";
+import { 
+  createProduct, 
+  fetchVendors, 
+  fetchCategories, 
+  fetchProductStatuses, 
+  fetchBadges, 
+  fetchAudiences 
+} from "../Api";
+
+// --- Helpers ---
+const slugify = (text) => {
+  if (!text) return "";
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+};
+
+const parseStringArray = (str) => {
+  if (!str) return [];
+  return str.split(",").map((s) => s.trim()).filter((s) => s.length > 0);
+};
+
+// --- Popup Component ---
+const PopupMessage = ({ message, isError, visible }) => {
+  if (!visible) return null;
+  return (
+    <div className={`popup-notification ${isError ? 'popup-error' : 'popup-success'}`}>
+      {message}
+    </div>
+  );
+};
+
+// --- Main Component ---
+const CreateProduct = () => {
+  const [loading, setLoading] = useState(false);
+  const [popup, setPopup] = useState({ message: "", isError: false, visible: false });
+  const [editingImageIndex, setEditingImageIndex] = useState(null);
+
+  // --- Dynamic Options ---
+  const [dropdownOptions, setDropdownOptions] = useState({
+    vendors: [], categories: [], statuses: [], badges: [], audiences: []
+  });
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [vendors, categories, statuses, badges, audiences] = await Promise.all([
+          fetchVendors(), fetchCategories(), fetchProductStatuses(), fetchBadges(), fetchAudiences()
+        ]);
+        setDropdownOptions({ vendors, categories, statuses, badges, audiences });
+      } catch (error) {
+        console.error("Failed to load data", error);
+      }
+    };
+    loadData();
+  }, []);
+
+  // --- Initial State Factory ---
+  const getInitialVariationData = () => ({
+    stock: "", inStock: false,
+    price: { mrp: "", sellingPrice: 0, discountPercent: "", currency: "INR" },
+    images: [], specifications: [],
+    story: "", details: "", styleNote: "", warrantyYears: "", returnPolicyDays: "",
+    tempImageUrl: "", tempImageAlt: "", tempImageIsPrimary: false,
+    tempSpecKey: "", tempSpecValue: ""
+  });
+
+  // --- Main State ---
+  const initialFormData = useMemo(() => ({
+    name: "", slug: "", category: "", subCategory: "",
+    vendorId: "", vendorName: "", publishStatus: "Draft",
+    badges: ["POPULAR_PRODUCTS"], targetAudience: "All", brand: "", highlightHeading: "",
+    seoKeywordsInput: "", internalTagsInput: "",
+    productColors: [], variationData: {}, 
+  }), []);
+
+  const [formData, setFormData] = useState(initialFormData);
+  const [currentVariationHex, setCurrentVariationHex] = useState(null);
+  
+  // Independent State for "Add Color" form
+  const [newColor, setNewColor] = useState({ hex: "#4f46e5", isPrime: false });
+
+  // --- Effects ---
+  useEffect(() => {
+    if (!currentVariationHex && formData.productColors.length > 0) {
+      setCurrentVariationHex(formData.productColors.find(c => c.isPrime)?.hex || formData.productColors[0].hex);
+    } else if (formData.productColors.length === 0) {
+      setCurrentVariationHex(null);
+    }
+  }, [formData.productColors, currentVariationHex]);
+
+  // --- Handlers ---
+  const showPopup = (message, isError = false) => {
+    setPopup({ message, isError, visible: true });
+    setTimeout(() => setPopup(p => ({ ...p, visible: false })), 5000);
+  };
+
+  const handleInputChange = (e) => {
+    const target = e.target || e;
+    const { name, value } = target;
+    if (name === "name") {
+      setFormData(prev => ({ ...prev, name: value, slug: slugify(value) }));
+    } else if (name === "vendorId") {
+      const selectedVendor = dropdownOptions.vendors.find(v => (v.id || v._id) === value);
+      setFormData(prev => ({ ...prev, vendorId: value, vendorName: selectedVendor ? selectedVendor.name : "" }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  };
+
+  // --- Color Logic ---
+  const handleAddColor = () => {
+    const hex = newColor.hex.toUpperCase();
+    
+    if (formData.productColors.some(c => c.hex === hex)) {
+      return showPopup("Color already exists", true);
+    }
+    
+    const colorObj = { hex, isPrime: newColor.isPrime };
+    
+    setFormData(prev => ({
+      ...prev,
+      productColors: newColor.isPrime 
+        ? [...prev.productColors.map(c => ({...c, isPrime: false})), colorObj]
+        : [...prev.productColors, colorObj],
+      variationData: { ...prev.variationData, [hex]: getInitialVariationData() }
+    }));
+    
+    setCurrentVariationHex(hex);
+    setNewColor({ hex: "#4f46e5", isPrime: false });
+  };
+
+  const handleRemoveColor = (hex) => {
+    setFormData(prev => {
+      const newData = { ...prev.variationData };
+      delete newData[hex];
+      return {
+        ...prev,
+        productColors: prev.productColors.filter(c => c.hex !== hex),
+        variationData: newData
+      };
+    });
+  };
+
+  const handleSetPrimaryColor = (hexToSet) => {
+    setFormData(prev => ({
+      ...prev,
+      productColors: prev.productColors.map(c => ({
+        ...c,
+        isPrime: c.hex === hexToSet
+      }))
+    }));
+    showPopup(`${hexToSet} is now the Primary Color.`, false);
+  };
+
+  // --- Variation Data Logic ---
+  const handleVariationChange = (e) => {
+    if (!currentVariationHex) return;
+    const { name, value, type, checked } = e.target;
+    const currentData = formData.variationData[currentVariationHex];
+    
+    if (["mrp", "discountPercent", "currency"].includes(name)) {
+        let cleanValue = name !== 'currency' ? value.replace(/[^0-9.]/g, "") : value;
+        const newMrp = name === 'mrp' ? cleanValue : currentData.price.mrp;
+        const newDisc = name === 'discountPercent' ? cleanValue : currentData.price.discountPercent;
+        const newCurr = name === 'currency' ? cleanValue : currentData.price.currency;
+        const calcMrp = Number(newMrp) || 0;
+        const calcDisc = Math.min(100, Math.max(0, Number(newDisc) || 0));
+        const sellingPrice = Math.max(0, calcMrp - (calcMrp * (calcDisc / 100)));
+
+        setFormData(prev => ({
+            ...prev,
+            variationData: {
+                ...prev.variationData,
+                [currentVariationHex]: {
+                    ...currentData,
+                    price: { mrp: newMrp, discountPercent: newDisc, sellingPrice, currency: newCurr }
+                }
+            }
+        }));
+    } else {
+        const val = type === 'checkbox' ? checked : value;
+        setFormData(prev => ({
+            ...prev,
+            variationData: {
+                ...prev.variationData,
+                [currentVariationHex]: {
+                    ...currentData,
+                    [name]: val,
+                    inStock: name === 'stock' ? Number(val) > 0 : currentData.inStock
+                }
+            }
+        }));
+    }
+  };
+
+  // --- Specs ---
+  const handleAddSpec = () => {
+    const v = formData.variationData[currentVariationHex];
+    if(!v.tempSpecKey || !v.tempSpecValue) return showPopup("Enter key and value", true);
+    setFormData(prev => ({
+        ...prev,
+        variationData: {
+            ...prev.variationData,
+            [currentVariationHex]: {
+                ...v,
+                specifications: [...v.specifications, { key: v.tempSpecKey, value: v.tempSpecValue }],
+                tempSpecKey: "", tempSpecValue: ""
+            }
+        }
+    }));
+  };
+
+  const handleRemoveSpec = (idx) => {
+    setFormData(prev => ({
+        ...prev,
+        variationData: {
+            ...prev.variationData,
+            [currentVariationHex]: {
+                ...prev.variationData[currentVariationHex],
+                specifications: prev.variationData[currentVariationHex].specifications.filter((_, i) => i !== idx)
+            }
+        }
+    }));
+  };
+
+  // --- Images ---
+  
+  // FIX: This function was missing in previous turn
+  const handleCancelEdit = () => {
+    setEditingImageIndex(null);
+    // Clear temp fields
+    const fakeEvent = (n, v, t, c) => ({ target: { name: n, value: v, type: t, checked: c }});
+    handleVariationChange(fakeEvent("tempImageUrl", ""));
+    handleVariationChange(fakeEvent("tempImageAlt", ""));
+    handleVariationChange(fakeEvent("tempImageIsPrimary", "", "checkbox", false));
+  };
+
+  const handleSaveImage = () => {
+    const v = formData.variationData[currentVariationHex];
+    if(!v.tempImageUrl) return showPopup("Image URL required", true);
+    
+    const newImg = { url: v.tempImageUrl, alt: v.tempImageAlt, isPrimary: v.tempImageIsPrimary };
+    let newImages = [...v.images];
+    if(newImg.isPrimary) newImages = newImages.map(img => ({...img, isPrimary: false}));
+    
+    if(editingImageIndex !== null) {
+        newImages[editingImageIndex] = newImg;
+    } else {
+        newImages.push(newImg);
+    }
+
+    setFormData(prev => ({
+        ...prev,
+        variationData: {
+            ...prev.variationData,
+            [currentVariationHex]: {
+                ...v,
+                images: newImages,
+                tempImageUrl: "", tempImageAlt: "", tempImageIsPrimary: false
+            }
+        }
+    }));
+    setEditingImageIndex(null);
+  };
+
+  const handleEditImage = (idx) => {
+    const img = formData.variationData[currentVariationHex].images[idx];
+    setEditingImageIndex(idx);
+    const fakeEvent = (n, v, t="text", c=false) => ({ target: { name: n, value: v, type: t, checked: c }});
+    handleVariationChange(fakeEvent("tempImageUrl", img.url));
+    handleVariationChange(fakeEvent("tempImageAlt", img.alt));
+    handleVariationChange(fakeEvent("tempImageIsPrimary", "", "checkbox", img.isPrimary));
+  };
+
+  const handleRemoveImage = (idx) => {
+    const v = formData.variationData[currentVariationHex];
+    setFormData(prev => ({
+        ...prev,
+        variationData: {
+            ...prev.variationData,
+            [currentVariationHex]: {
+                ...v,
+                images: v.images.filter((_, i) => i !== idx)
+            }
+        }
+    }));
+    if(editingImageIndex === idx) setEditingImageIndex(null);
+  };
+
+  // --- Submit ---
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.name) return showPopup("Please fill in Product Name", true);
+    if (formData.productColors.length === 0) return showPopup("Please add at least one color.", true);
+    
+    const primaryColorCheck = formData.productColors.find((c) => c.isPrime);
+    if (!primaryColorCheck) return showPopup("Set exactly one Primary Color.", true);
+
+    for (const color of formData.productColors) {
+        const v = formData.variationData[color.hex];
+        if (!v.images.some(img => img.isPrimary)) {
+            return showPopup(`Color ${color.hex} needs a primary image.`, true);
+        }
+    }
+
+    setLoading(true);
+    try {
+        const keywords = parseStringArray(formData.seoKeywordsInput);
+        const tags = parseStringArray(formData.internalTagsInput);
+        
+        const variations = formData.productColors.map((colorItem) => {
+            const vDetails = formData.variationData[colorItem.hex];
+            
+            return {
+                size: "", 
+                stock: Number(vDetails.stock) || 0,
+                slug: slugify(`${formData.name}-${colorItem.hex}`),
+                productColors: colorItem,
+                images: vDetails.images,
+                specifications: vDetails.specifications,
+                price: {
+                    mrp: Number(vDetails.price.mrp) || 0,
+                    sellingPrice: vDetails.price.sellingPrice,
+                    discountPercent: Number(vDetails.price.discountPercent) || 0,
+                    currency: vDetails.price.currency,
+                },
+                isActive: true,
+                inStock: (Number(vDetails.stock) || 0) > 0,
+                description: {
+                    story: vDetails.story,
+                    details: vDetails.details,
+                    styleNote: vDetails.styleNote,
+                },
+            };
+        });
+
+        const primaryVar = formData.variationData[primaryColorCheck.hex];
+        const productData = {
+            name: formData.name,
+            brand: formData.brand,
+            category: formData.category,
+            subCategory: formData.subCategory,
+            badges: formData.badges,
+            targetAudience: formData.targetAudience,
+            highlightHeading: formData.highlightHeading,
+            warrantyYears: Number(primaryVar.warrantyYears) || 0,
+            returnPolicyDays: Number(primaryVar.returnPolicyDays) || 7,
+            variations: variations,
+            vendorId: formData.vendorId,
+            vendorName: formData.vendorName,
+            publishStatus: formData.publishStatus,
+            keywords: keywords,
+            tags: tags,
+            addedBy: "admin", 
+        };
+
+        await createProduct(productData);
+        showPopup("Product Created Successfully! (Check Console)");
+
+        // ✅ CLEAR FORM DATA HERE
+        setFormData(initialFormData);       // Reset main form
+        setCurrentVariationHex(null);       // Reset color tabs
+        setNewColor({ hex: "#4f46e5", isPrime: false }); // Reset color picker
+        setEditingImageIndex(null);         // Clear any image edit state
+
+    } catch (error) {
+        console.error(error);
+        showPopup("Failed to create product", true);
+    } finally {
+        setLoading(false);
+    }
+  };
+
+  const currentVariation = formData.variationData[currentVariationHex] || getInitialVariationData();
+  const isCurrentVariationPrimary = formData.productColors.find((c) => c.hex === currentVariationHex)?.isPrime || false;
+
+  return (
+    <div>
+      <div className="products-header">
+        <div>
+           <h1 className="page-title">Create Product</h1>
+           <p className="page-subtitle">Add new inventory with multi-color variations.</p>
+        </div>
+      </div>
+
+      <PopupMessage {...popup} />
+
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <BasicInfoForm formData={formData} onChange={handleInputChange} options={dropdownOptions} />
+        
+        <ColorTabs 
+            colors={formData.productColors}
+            currentColor={currentVariationHex}
+            setCurrentColor={setCurrentVariationHex}
+            newColor={newColor} 
+            setNewColor={setNewColor} 
+            onAddColor={handleAddColor}
+            onRemoveColor={handleRemoveColor}
+        />
+
+        <VariationDetailsForm 
+            variation={currentVariation}
+            currentHex={currentVariationHex}
+            onChange={handleVariationChange}
+            isPrimary={isCurrentVariationPrimary}
+            onSetPrimary={handleSetPrimaryColor}
+            onAddSpec={handleAddSpec}
+            onRemoveSpec={handleRemoveSpec}
+            onSaveImage={handleSaveImage}
+            onEditImage={handleEditImage}
+            onRemoveImage={handleRemoveImage}
+            editingImageIndex={editingImageIndex}
+            onCancelEditImage={handleCancelEdit} // This is now defined!
+        />
+
+        <SeoForm formData={formData} onChange={handleInputChange} />
+
+        <div className="submit-container">
+            <button type="submit" className="btn btn-primary" disabled={loading}>
+                {loading ? "Saving..." : "Create Product"}
+            </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default CreateProduct;
