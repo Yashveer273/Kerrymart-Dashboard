@@ -6,6 +6,7 @@ import DashboardHome from './pages/DashboardHome';
 import ProductsView from './pages/ProductsView';
 import ShopView from './pages/ShopView';
 import CreateProduct from './pages/CreateProduct'; // <-- 1. Import the new page
+import ProductPreview from './pages/ProductPreview';
 
 // Simple placeholders
 const Placeholder = ({ title }) => (
@@ -37,6 +38,7 @@ const App = () => {
       case 'invoices': return <Placeholder title="Invoices" />;
       case 'settings': return <Placeholder title="General Settings" />;
       case 'security': return <Placeholder title="Security Settings" />;
+      case 'Product Preview': return <ProductPreview  />;
       default: return <Placeholder title="Coming Soon" />;
     }
   };

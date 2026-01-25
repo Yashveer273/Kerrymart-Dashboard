@@ -1,10 +1,11 @@
 // src/pages/ProductsView.jsx
 import React, { useEffect, useState } from "react";
-import { Plus, Edit2, Trash2, Save } from "lucide-react";
+import { Plus, Edit2, Trash2, Save, Eye } from "lucide-react";
 import { getProducts } from "../Api";
 import { decryptResponse } from "../utils/responsedecryption";
 
 const ProductsView = ({ setActiveTab }) => {
+ 
   const [products, setProducts] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -162,6 +163,8 @@ setProducts(decrypted.products || []);
                 <th>ID</th>
                 <th>Name</th>
                 <th>Category</th>
+                <th>View</th>
+
                 <th>Price</th>
                 <th>Stock</th>
                 <th style={{ textAlign: "right" }}>Actions</th>
@@ -173,6 +176,12 @@ setProducts(decrypted.products || []);
                   <td>#{product._id.slice(-6)}</td>
                   <td><strong>{product.name}</strong></td>
                   <td>{product.category}</td>
+                  <td
+  style={{cursor: "pointer"}}
+  onClick={() => setActiveTab("Product Preview")}
+>
+  <Eye />
+</td>
                   <td className="text-yellow">
                     ₹{product.variations?.[0]?.price?.sellingPrice ?? 0}
                   </td>
