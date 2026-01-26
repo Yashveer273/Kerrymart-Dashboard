@@ -1,7 +1,7 @@
 // src/pages/ProductsView.jsx
 import React, { useEffect, useState } from "react";
 import { Plus, Edit2, Trash2, Save, Eye } from "lucide-react";
-import { getProducts } from "../Api";
+import { getProducts,deleteProduct } from "../Api";
 import { decryptResponse } from "../utils/responsedecryption";
 
 const ProductsView = ({ setActiveTab }) => {
@@ -52,11 +52,20 @@ setProducts(decrypted.products || []);
     setIsEditing(true);
   };
 
-  const handleDelete = (id) => {
-    if (window.confirm("Are you sure you want to delete this product?")) {
-      setProducts(products.filter((p) => p._id !== id));
-    }
-  };
+  const handleDelete = async (id) => {
+  if (!window.confirm("Are you sure you want to delete this product?")) return;
+
+  try {
+    await deleteProduct(id);
+
+    // remove from UI instantly
+    setProducts((prev) => prev.filter((p) => p._id !== id));
+  } catch (err) {
+    console.error("Delete failed", err);
+    alert("Failed to delete product");
+  }
+};
+
 
   const handleSave = (e) => {
     e.preventDefault();
