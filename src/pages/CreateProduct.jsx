@@ -12,6 +12,7 @@ import {
   fetchBadges, 
   fetchAudiences 
 } from "../Api";
+import { useNavigate } from "react-router-dom";
 
 // --- Helpers ---
 const slugify = (text) => {
@@ -378,13 +379,30 @@ const CreateProduct = () => {
 
   const currentVariation = formData.variationData[currentVariationHex] || getInitialVariationData();
   const isCurrentVariationPrimary = formData.productColors.find((c) => c.hex === currentVariationHex)?.isPrime || false;
-
+const navigate=useNavigate();
   return (
     <div>
       <div className="products-header">
         <div>
+           <button
+          onClick={() => navigate(-1)} 
+          style={{
+            backgroundColor: 'transparent',
+            border: 'none',
+            color: '#fbbf24',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 'bold',
+            padding: '4px 8px',
+            borderRadius: '4px',
+            textTransform: 'uppercase'
+          }}
+        >
+          ← Back
+        </button>
            <h1 className="page-title">Create Product</h1>
            <p className="page-subtitle">Add new inventory with multi-color variations.</p>
+
         </div>
       </div>
 

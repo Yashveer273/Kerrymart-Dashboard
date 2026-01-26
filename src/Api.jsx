@@ -6,7 +6,7 @@ import axios from "axios";
 // ⚠️ IMPORTANT: Set your Base URL
 // Replace with the actual URL of your backend API
 // ------------------------------------------------------------------
-const BASE_URL = "http://192.168.29.147:5000";
+const BASE_URL = "http://localhost:5000";
 // const BASE_URL = "http://10.81.113.77:5000";
 
 // Utility function to get the base configuration for API calls

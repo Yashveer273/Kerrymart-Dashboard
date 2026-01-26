@@ -1,11 +1,12 @@
 import React, { useState, useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 /**
  * Standard CSS Object Styles
  */
 const styles = {
   appContainer: {
-    height: '100vh',
+    
     backgroundColor: '#0b0f19',
     fontFamily: 'sans-serif',
     color: '#cbd5e1',
@@ -13,7 +14,8 @@ const styles = {
     flexDirection: 'column',
     padding: '20px',
     boxSizing: 'border-box',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    height:"auto",
   },
   mainHeader: {
     backgroundColor: '#111827',
@@ -226,7 +228,7 @@ const ProductShowcase = ({ product }) => {
   const [manualImage, setManualImage] = useState(null);
   const [expandedRows, setExpandedRows] = useState({});
 
-  const variations = product?.variations || [];
+  const variations = product?.variations;
   const currentVariant = variations[activeIdx];
 
   const toggleRow = (id) => {
@@ -419,7 +421,7 @@ const ProductShowcase = ({ product }) => {
                   <div style={styles.card}>
                     <span style={styles.labelMini}>Rating Index</span>
                     <div style={{ color: '#fff', fontSize: '13px', fontWeight: 'bold' }}>
-                      {product.productRatings.toFixed(1)} <span style={{ color: '#fbbf24' }}>★</span>
+                      {currentVariant.productRatings.toFixed(1)} <span style={{ color: '#fbbf24' }}>★</span>
                       <span style={{ color: '#64748b', fontSize: '10px', marginLeft: '6px' }}>({product.ratingCount} Records)</span>
                     </div>
                   </div>
@@ -481,7 +483,7 @@ const ProductShowcase = ({ product }) => {
                       <code style={{ fontSize: '9px', color: '#94a3b8' }}>{product.publishDate.$date}</code>
                     </div>
                     <div>
-                      <p style={{ fontSize: '8px', color: '#475569', fontWeight: '900' }}>ADMIN_ASSIGNED</p>
+                      <p style={{ fontSize: '8px', color: '#475569', fontWeight: '900' }}>Added By</p>
                       <code style={{ fontSize: '9px', color: '#94a3b8' }}>{product.addedBy.toUpperCase()}</code>
                     </div>
                   </div>
@@ -558,95 +560,59 @@ const ProductShowcase = ({ product }) => {
   );
 };
 
-export default function ProductsView() {
-  const [productData] = useState({
-    "_id": "696f3f0ad859ac22acab8761",
-    "name": "Cosmetic Glow Serum",
-    "brand": "EZ-GLOW",
-    "category": "Dermatology",
-    "subCategory": "Facial Serums",
-    "vendorId": "VEN-2024-C202",
-    "vendorName": "Cosmetic Kings India",
-    "addedBy": "ram",
-    "vendorRating": 0,
-    "productRatings": 4.8,
-    "ratingCount": 124,
-    "publishStatus": "Published",
-    "isSponsored": false,
-    "searchBoostScore": 0,
-    "totalSales": 0,
-    "suggestedProducts": [],
-    "isFeatured": false,
-    "isPopular": true,
-    "isTrending": true,
-    "warrantyYears": 1,
-    "returnPolicyDays": 2,
-    "keywords": ["radiance", "hydration", "anti-aging"],
-    "tags": ["organic", "vegan-friendly", "luxury", "serum"],
-    "publishDate": { "$date": "2026-01-20T08:38:34.830Z" },
-    "createdAt": { "$date": "2026-01-20T08:38:34.833Z" },
-    "variations": [
-      {
-        "stock": 12, 
-        "sku": "glow-blue-001",
-        "productColors": { "hex": "#4F46E5" },
-        "images": [
-          { "url": "https://i.pinimg.com/736x/21/2f/e3/212fe329ea84430b608983091f843eed.jpg", "isPrime": false },
-          { "url": "https://i.pinimg.com/736x/2c/31/85/2c31853f6517997935402283e74889c2.jpg", "isPrimary": true }
-        ],
-        "price": { 
-          "sellingPrice": 5709, 
-          "mrp": 7500,
-          "discountPercentage": 24,
-          "currency": "INR" 
-        },
-        "description": { 
-          "story": "The Cosmetic Glow Serum is engineered with a proprietary blend of botanicals designed to rejuvenate the skin's natural barrier. It provides deep hydration without the heavy residue of traditional oils.", 
-          "styleNote": "Ideal for evening routines under heavy moisturizers.", 
-          "details": "High-viscosity sapphire extract mixed with cold-pressed jojoba."
-        },
-        "specifications": [
-          { "key": "Volume", "value": "50ml" },
-          { "key": "Skin Type", "value": "All Types" },
-          { "key": "PH Level", "value": "5.5" }
-        ]
-      },
-      {
-        "stock": 5, 
-        "sku": "glow-gold-002",
-        "productColors": { "hex": "#D4AF37" },
-        "images": [
-          { "url": "https://i.pinimg.com/736x/88/44/e0/8844e05203367b07c807d9f7a77d7d34.jpg", "isPrime": true },
-          { "url": "https://i.pinimg.com/736x/6b/63/0e/6b630e62055660851e44445851f50a8b.jpg", "isPrimary": false }
-        ],
-        "price": { 
-          "sellingPrice": 5999, 
-          "mrp": 8999,
-          "discountPercentage": 33,
-          "currency": "INR" 
-        },
-        "description": { 
-          "story": "Infused with 24K gold flakes, this variant provides a luminescent finish that captures light, perfect for those seeking a premium radiance. Experience luxury skin therapy in every drop.", 
-          "styleNote": "Best used as a base before applying mineral foundation.", 
-          "details": "Pure 24K edible gold particles suspended in organic hyaluronic acid."
-        },
-        "specifications": [
-          { "key": "Finish", "value": "Metallic Glow" },
-          { "key": "Fragrance", "value": "Sandalwood" }
-        ]
-      }
-    ]
-  });
+export default function ProductsPreview() {
+    const location = useLocation();
+    const navigate = useNavigate();
+      const product = location.state?.product
+      console.log("Product received in ProductPreview:", product);
+  
 
   return (
     <div style={styles.appContainer}>
-      <header style={styles.mainHeader}>
+    <header style={styles.mainHeader}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      
+        <button
+          onClick={() => navigate(-1)} 
+          style={{
+            backgroundColor: 'transparent',
+            border: 'none',
+            color: '#fbbf24',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 'bold',
+            padding: '4px 8px',
+            borderRadius: '4px',
+            textTransform: 'uppercase'
+          }}
+        >
+          ← Back
+        </button>
+
+        {/* Header Text */}
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <h1 style={{ margin: 0, fontSize: '14px', fontWeight: '900', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.4em' }}>Inventory Console</h1>
-          <span style={{ fontSize: '9px', color: '#475569', fontWeight: 'bold', marginTop: '4px' }}>ENTERPRISE ASSET MANAGEMENT</span>
+          <h1 style={{
+            margin: 0,
+            fontSize: '14px',
+            fontWeight: '900',
+            color: '#fbbf24',
+            textTransform: 'uppercase',
+            letterSpacing: '0.4em'
+          }}>
+            Inventory Console
+          </h1>
+          <span style={{
+            fontSize: '9px',
+            color: '#475569',
+            fontWeight: 'bold',
+            marginTop: '4px'
+          }}>
+            ENTERPRISE ASSET MANAGEMENT
+          </span>
         </div>
-      </header>
-      <ProductShowcase product={productData} />
+      </div>
+    </header>
+      <ProductShowcase product={product} />
     </div>
   );
 }

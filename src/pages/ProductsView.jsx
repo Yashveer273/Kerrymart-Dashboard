@@ -1,11 +1,11 @@
 // src/pages/ProductsView.jsx
 import React, { useEffect, useState } from "react";
 import { Plus, Edit2, Trash2, Save, Eye } from "lucide-react";
-import { getProducts,deleteProduct } from "../Api";
+import { getProducts, deleteProduct } from "../Api";
 import { decryptResponse } from "../utils/responsedecryption";
-
-const ProductsView = ({ setActiveTab }) => {
- 
+import { useNavigate } from "react-router-dom";
+const ProductsView = () => {
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -22,10 +22,9 @@ const ProductsView = ({ setActiveTab }) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-       const res = await getProducts();
-const decrypted = decryptResponse(res.data);
-setProducts(decrypted.products || []);
-
+        const res = await getProducts();
+        const decrypted = decryptResponse(res.data);
+        setProducts(decrypted.products || []);
       } catch (err) {
         console.error("Failed to fetch products", err);
       } finally {
@@ -53,28 +52,26 @@ setProducts(decrypted.products || []);
   };
 
   const handleDelete = async (id) => {
-  if (!window.confirm("Are you sure you want to delete this product?")) return;
+    if (!window.confirm("Are you sure you want to delete this product?"))
+      return;
 
-  try {
-    await deleteProduct(id);
+    try {
+      await deleteProduct(id);
 
-    // remove from UI instantly
-    setProducts((prev) => prev.filter((p) => p._id !== id));
-  } catch (err) {
-    console.error("Delete failed", err);
-    alert("Failed to delete product");
-  }
-};
-
+      // remove from UI instantly
+      setProducts((prev) => prev.filter((p) => p._id !== id));
+    } catch (err) {
+      console.error("Delete failed", err);
+      alert("Failed to delete product");
+    }
+  };
 
   const handleSave = (e) => {
     e.preventDefault();
     setProducts(
       products.map((p) =>
-        p._id === currentProduct.id
-          ? { ...p, name: currentProduct.name }
-          : p
-      )
+        p._id === currentProduct.id ? { ...p, name: currentProduct.name } : p,
+      ),
     );
     setIsEditing(false);
   };
@@ -89,7 +86,7 @@ setProducts(decrypted.products || []);
         {!isEditing && (
           <button
             className="btn btn-primary"
-            onClick={() => setActiveTab("create-product")}
+            onClick={() => navigate("/products/create")}
           >
             <Plus size={16} /> Add Product
           </button>
@@ -183,21 +180,32 @@ setProducts(decrypted.products || []);
               {products.map((product) => (
                 <tr key={product._id}>
                   <td>#{product._id.slice(-6)}</td>
-                  <td><strong>{product.name}</strong></td>
+                  <td>
+                    <strong>{product.name}</strong>
+                  </td>
                   <td>{product.category}</td>
                   <td
-  style={{cursor: "pointer"}}
-  onClick={() => setActiveTab("Product Preview")}
->
-  <Eye />
-</td>
+                    style={{ cursor: "pointer" }}
+                    onClick={() => navigate(`/products/preview/${product._id}`,{ state: { product } } )}
+                  >
+                    <Eye />
+                  </td>
                   <td className="text-yellow">
                     ₹{product.variations?.[0]?.price?.sellingPrice ?? 0}
                   </td>
                   <td>{product.variations?.[0]?.stock ?? 0} units</td>
                   <td style={{ textAlign: "right" }}>
-                    <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
-                      <button className="icon-btn" onClick={() => handleEdit(product)}>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "0.5rem",
+                        justifyContent: "flex-end",
+                      }}
+                    >
+                      <button
+                        className="icon-btn"
+                        onClick={() => handleEdit(product)}
+                      >
                         <Edit2 size={16} />
                       </button>
                       <button
@@ -213,7 +221,10 @@ setProducts(decrypted.products || []);
               ))}
               {products.length === 0 && (
                 <tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: "2rem" }}>
+                  <td
+                    colSpan="6"
+                    style={{ textAlign: "center", padding: "2rem" }}
+                  >
                     No products found.
                   </td>
                 </tr>

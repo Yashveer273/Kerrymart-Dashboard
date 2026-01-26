@@ -1,53 +1,51 @@
-// src/App.jsx
-import React, { useState } from 'react';
-import './App.css'; 
-import DashboardLayout from './layouts/DashboardLayout';
-import DashboardHome from './pages/DashboardHome';
-import ProductsView from './pages/ProductsView';
-import ShopView from './pages/ShopView';
-import CreateProduct from './pages/CreateProduct'; // <-- 1. Import the new page
-import ProductPreview from './pages/ProductPreview';
+import React from "react";
+import { Routes, Route, Outlet } from "react-router-dom";
 
-// Simple placeholders
+import "./App.css";
+import DashboardLayout from "./layouts/DashboardLayout";
+import DashboardHome from "./pages/DashboardHome";
+import ProductsView from "./pages/ProductsView";
+import ShopView from "./pages/ShopView";
+import CreateProduct from "./pages/CreateProduct";
+import ProductPreview from "./pages/ProductPreview";
+
+/* Placeholder Component */
 const Placeholder = ({ title }) => (
-  <div className="card" style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>
+  <div
+    className="card"
+    style={{ padding: "2rem", textAlign: "center", color: "#94a3b8" }}
+  >
     <h2>{title}</h2>
     <p>Component is ready for standard CSS implementation.</p>
   </div>
 );
 
-const App = () => {
-  const [activeTab, setActiveTab] = useState('dashboard');
 
-  const renderContent = () => {
-    switch(activeTab) {
-      case 'dashboard': return <DashboardHome />;
-      case 'analytics': return <Placeholder title="Analytics" />;
-      
-      // 2. Pass setActiveTab to ProductsView so it can navigate
-      case 'products': 
-        return <ProductsView setActiveTab={setActiveTab} />;
-      
-      // 3. Add the new Route Case
-      case 'create-product': 
-        return <CreateProduct />;
-        
-      case 'shop': return <ShopView />;
-      case 'customers': return <Placeholder title="Customers" />;
-      case 'orders': return <Placeholder title="Orders" />;
-      case 'invoices': return <Placeholder title="Invoices" />;
-      case 'settings': return <Placeholder title="General Settings" />;
-      case 'security': return <Placeholder title="Security Settings" />;
-      case 'Product Preview': return <ProductPreview  />;
-      default: return <Placeholder title="Coming Soon" />;
-    }
-  };
-
+const DashboardLayoutWrapper = () => {
   return (
-    <DashboardLayout activeTab={activeTab} setActiveTab={setActiveTab}>
-      {renderContent()}
+    <DashboardLayout>
+      <Outlet />
     </DashboardLayout>
   );
 };
 
-export default App;
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<DashboardLayoutWrapper />}>
+        <Route index element={<DashboardHome />} />
+        <Route path="dashboard" element={<DashboardHome />} />
+        <Route path="analytics" element={<Placeholder title="Analytics" />} />
+        <Route path="products" element={<ProductsView />} />
+        <Route path="products/create" element={<CreateProduct />} />
+        <Route path="products/preview/:id" element={<ProductPreview />} />
+        <Route path="shop" element={<ShopView />} />
+        <Route path="customers" element={<Placeholder title="Customers" />} />
+        <Route path="orders" element={<Placeholder title="Orders" />} />
+        <Route path="invoices" element={<Placeholder title="Invoices" />} />
+        <Route path="settings" element={<Placeholder title="Settings" />} />
+        <Route path="security" element={<Placeholder title="Security" />} />
+      </Route>
+    </Routes>
+  );
+}

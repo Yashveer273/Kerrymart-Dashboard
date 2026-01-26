@@ -24,18 +24,18 @@ const Header = () => (
   </header>
 );
 
-const DashboardLayout = ({ children, activeTab, setActiveTab }) => {
+const DashboardLayout = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="app-container">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+      <Sidebar
+        mobileMenuOpen={mobileMenuOpen}
+        setMobileMenuOpen={setMobileMenuOpen}
+      />
       <div className="main-content">
-        {/* 2. FIX: Removed "setMobileMenuOpen={setMobileMenuOpen}" prop passing */}
         <Header />
-        <main className="page-content">
-          {children}
-        </main>
+        <main className="page-content">{children}</main>
       </div>
     </div>
   );
