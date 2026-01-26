@@ -13,7 +13,7 @@ import {
   Package,        // <--- 1. Import Package Icon
   ShoppingCart    // <--- 2. Import ShoppingCart Icon
 } from 'lucide-react';
-
+import kerrymartLogo from '../assets/kerrymart.png';
 // eslint-disable-next-line no-unused-vars
 const SidebarItem = ({ icon: Icon, label, active, onClick }) => (
   <button 
@@ -34,7 +34,15 @@ const SidebarContent = ({ activeTab, setActiveTab, closeMobileMenu }) => {
   return (
     <>
       <div className="sidebar-header">
-          <Layers size={24} />
+          <img 
+            src={kerrymartLogo} 
+            alt="Kerrymart Logo" 
+            style={{ 
+              height: '32px',  // Adjust height to fit your sidebar
+              width: 'auto',   // Keeps the aspect ratio correct
+              marginRight: '8px' // Adds a little space between logo and text
+            }} 
+          />
           <span>KERRYMART</span>
       </div>
 
