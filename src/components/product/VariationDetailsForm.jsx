@@ -1,6 +1,5 @@
-
 import React, { useState, useEffect, useRef } from 'react';
-import { Trash2, UploadCloud, DollarSign, FileText, Image as ImageIcon, List, Loader2, HardDrive, Star,X } from 'lucide-react'; // ✅ Added Star Icon
+import { Trash2, UploadCloud, DollarSign, FileText, Image as ImageIcon, List, Loader2, HardDrive, Star, X } from 'lucide-react'; 
 import { uploadImageFile, deleteImageApi } from '../../Api'; 
 
 const VariationDetailsForm = ({ 
@@ -59,27 +58,20 @@ const VariationDetailsForm = ({
     }
   };
 
-  // --- 🌟 NEW: SET IMAGE AS PRIMARY ---
   const handleSetImageAsPrimary = (e, index) => {
-    e.stopPropagation(); // Stop clicking the image from triggering "Edit"
-    
-    // Create new array where only the clicked index is primary
+    e.stopPropagation(); 
     const updatedImages = variation.images.map((img, i) => ({
         ...img,
         isPrimary: i === index
     }));
-
-    // Send the WHOLE updated image list to the parent
     onChange({ target: { name: 'images', value: updatedImages } });
   };
 
-  // Handle manual typing
   const handleUrlInput = (e) => {
       setPreviewUrl(e.target.value);
       onChange(e);
   };
 
-  // --- 🗑 DELETE LOGIC ---
   const handleDeleteClick = async (idx) => {
     const imgToDelete = variation.images[idx];
     if (imgToDelete.publicId) {
@@ -90,7 +82,6 @@ const VariationDetailsForm = ({
             } catch (error) {
                 alert("Failed to delete.");
                 console.log(error);
-                
             }
         }
     } else {
@@ -101,18 +92,13 @@ const VariationDetailsForm = ({
   return (
     <div className="card relative" style={{ borderTop: `4px solid ${currentHex}` }}>
       
-      {/* --- HEADER (Restored "Old Position") --- */}
-      {/* Header */}
-      {/* ✅ 'justify-between' pushes the title to the left and the button to the right */}
+      {/* --- HEADER --- */}
       <div className="flex justify-between items-center mb-6 pb-4 border-b border-slate-700">
-        
-        {/* Left Side: Color Circle & Title */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <div style={{ width: '24px', height: '24px', backgroundColor: currentHex, borderRadius: '50%', border: '2px solid white' }}></div>
           <h3 className="card-title" style={{ margin: 0 }}>Details for {currentHex}</h3>
         </div>
         
-        {/* Right Side: Make Primary Button */}
         {!isPrimary ? (
           <button 
             type="button" 
@@ -128,6 +114,7 @@ const VariationDetailsForm = ({
           </span>
         )}
       </div>
+
       {/* --- Price & Stock --- */}
       <div className="card-header" style={{ marginTop: '1rem', border: 'none', paddingBottom: '0.5rem' }}>
         <h4 className="card-title" style={{ fontSize: '1rem' }}><DollarSign size={18} /> Price & Stock</h4>
@@ -135,11 +122,11 @@ const VariationDetailsForm = ({
       <div className="form-grid mb-6">
         <div className="form-group">
           <label className="form-label">MRP ({price.currency})</label>
-          <input type="text" name="mrp" value={price.mrp} onChange={onChange} className="form-input text-blue-700 font-semibold" placeholder="0.00" disabled={uploading} />
+          <input type="text" name="mrp" value={price.mrp || ""} onChange={onChange} className="form-input text-blue-700 font-semibold" placeholder="0.00" disabled={uploading} />
         </div>
         <div className="form-group">
           <label className="form-label">Discount (%)</label>
-          <input type="text" name="discountPercent" value={price.discountPercent} onChange={onChange} className="form-input text-blue-700 font-semibold" placeholder="0" disabled={uploading} />
+          <input type="text" name="discountPercent" value={price.discountPercent || ""} onChange={onChange} className="form-input text-blue-700 font-semibold" placeholder="0" disabled={uploading} />
         </div>
         <div className="form-group">
           <label className="form-label">Final Price</label>
@@ -147,7 +134,7 @@ const VariationDetailsForm = ({
         </div>
         <div className="form-group">
           <label className="form-label">Stock</label>
-          <input type="number" name="stock" value={variation.stock} onChange={onChange} className="form-input text-blue-700 font-semibold" disabled={uploading} />
+          <input type="number" name="stock" value={variation.stock || ""} onChange={onChange} className="form-input text-blue-700 font-semibold" disabled={uploading} />
         </div>
       </div>
 
@@ -158,29 +145,19 @@ const VariationDetailsForm = ({
       <div className="form-grid full-width mb-6">
         <div className="full-width">
           <label className="form-label">Short Details</label>
-          <textarea name="details" value={variation.details} onChange={onChange} className="form-input text-blue-700 font-semibold" rows="2" placeholder="Concise summary..." disabled={uploading} />
+          <textarea name="details" value={variation.details || ""} onChange={onChange} className="form-input text-blue-700 font-semibold" rows="2" placeholder="Concise summary..." disabled={uploading} />
         </div>
         <div className="full-width">
           <label className="form-label">Long Story</label>
-          <textarea name="story" value={variation.story} onChange={onChange} className="form-input text-blue-700 font-semibold" rows="4" placeholder="Full details..." disabled={uploading} />
+          <textarea name="story" value={variation.story || ""} onChange={onChange} className="form-input text-blue-700 font-semibold" rows="4" placeholder="Full details..." disabled={uploading} />
         </div>
         <div className="full-width">
           <label className="form-label">Style Note</label>
-          <textarea name="styleNote" value={variation.styleNote} onChange={onChange} className="form-input text-blue-700 font-semibold" rows="2" placeholder="Styling tips..." disabled={uploading} />
+          <textarea name="styleNote" value={variation.styleNote || ""} onChange={onChange} className="form-input text-blue-700 font-semibold" rows="2" placeholder="Styling tips..." disabled={uploading} />
         </div>
       </div>
 
-      {/* --- Warranty --- */}
-      <div className="form-grid mb-6">
-        <div className="form-group">
-          <label className="form-label">Warranty (Years)</label>
-          <input type="number" name="warrantyYears" value={variation.warrantyYears} onChange={onChange} className="form-input text-blue-700 font-semibold" disabled={uploading} />
-        </div>
-        <div className="form-group">
-          <label className="form-label">Return Policy (Days)</label>
-          <input type="number" name="returnPolicyDays" value={variation.returnPolicyDays} onChange={onChange} className="form-input text-blue-700 font-semibold" disabled={uploading} />
-        </div>
-      </div>
+      {/* ❌ REMOVED WARRANTY/RETURN SECTION FROM HERE */}
 
       {/* --- Specifications --- */}
       <div className="card-header" style={{ marginTop: '1rem', border: 'none', paddingBottom: '0.5rem' }}>
@@ -313,13 +290,9 @@ const VariationDetailsForm = ({
             >
               <img src={img.url} alt={img.alt} onError={(e) => e.target.src = 'https://placehold.co/150x150?text=No+Image'} />
               
-              {/* Primary Label */}
               {img.isPrimary && <span className="primary-label">Primary</span>}
               
-              {/* Overlay Actions */}
               <div className="image-overlay flex gap-2">
-                
-                {/* 🌟 Toggle Primary Button */}
                 <button 
                   type="button"
                   onClick={(e) => handleSetImageAsPrimary(e, idx)}
@@ -330,7 +303,6 @@ const VariationDetailsForm = ({
                   <Star size={16} fill={img.isPrimary ? "currentColor" : "none"} />
                 </button>
 
-                {/* Delete Button */}
                 <button 
                   type="button"
                   onClick={(e) => { e.stopPropagation(); handleDeleteClick(idx); }}

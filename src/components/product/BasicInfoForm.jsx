@@ -51,7 +51,7 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <input
             type="text"
             name="name"
-            value={formData.name}
+            value={formData.name || ""}
             onChange={onChange}
             className="form-input"
             placeholder="E.g., V-Neck T-Shirt"
@@ -64,7 +64,7 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <input
             type="text"
             name="brand"
-            value={formData.brand}
+            value={formData.brand || ""}
             onChange={onChange}
             className="form-input"
             placeholder="E.g., TrendCo"
@@ -76,19 +76,43 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <input
             type="text"
             name="highlightHeading"
-            value={formData.highlightHeading}
+            value={formData.highlightHeading || ""}
             onChange={onChange}
             className="form-input"
             placeholder="E.g., Key Features"
           />
         </div>
 
-        {/* FIXED: Removed text-blue-700 so text is white and readable */}
+        {/* ✅ NEW: Warranty & Return Policy (Moved Here) */}
+        <div className="form-group">
+          <label className="form-label">Warranty (Years)</label>
+          <input
+            type="number"
+            name="warrantyYears"
+            value={formData.warrantyYears || ""}
+            onChange={onChange}
+            className="form-input"
+            placeholder="e.g. 1"
+          />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Return Policy (Days)</label>
+          <input
+            type="number"
+            name="returnPolicyDays"
+            value={formData.returnPolicyDays || ""}
+            onChange={onChange}
+            className="form-input"
+            placeholder="e.g. 7"
+          />
+        </div>
+
         <div className="form-group">
           <label className="form-label">Category *</label>
           <select
             name="category"
-            value={formData.category}
+            value={formData.category || ""}
             onChange={onChange}
             className="form-input"
             required
@@ -106,7 +130,7 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <input
             type="text"
             name="subCategory"
-            value={formData.subCategory}
+            value={formData.subCategory || ""}
             onChange={onChange}
             className="form-input"
             placeholder="E.g., T-Shirts"
@@ -117,7 +141,7 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <label className="form-label">Vendor *</label>
           <select
             name="vendorId"
-            value={formData.vendorId}
+            value={formData.vendorId || ""}
             onChange={onChange}
             className="form-input"
             required
@@ -134,7 +158,7 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <label className="form-label">Publish Status</label>
           <select
             name="publishStatus"
-            value={formData.publishStatus}
+            value={formData.publishStatus || "Draft"}
             onChange={onChange}
             className="form-input"
           >
@@ -165,7 +189,7 @@ const BasicInfoForm = ({ formData, onChange }) => {
           <label className="form-label">Target Audience</label>
           <select
             name="targetAudience"
-            value={formData.targetAudience}
+            value={formData.targetAudience || "All"}
             onChange={onChange}
             className="form-input"
           >

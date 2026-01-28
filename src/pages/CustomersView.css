@@ -1,0 +1,295 @@
+/* =========================================
+   👇 NEW: ACTION MENU & MODAL STYLES
+   ========================================= */
+
+/* --- Dropdown Menu --- */
+.menu-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  cursor: default;
+}
+
+.action-menu {
+  position: absolute;
+  right: 0; /* Aligns to right edge of button */
+  top: 100%;
+  margin-top: 0.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  min-width: 160px;
+  overflow: hidden;
+  animation: scaleIn 0.1s ease-out;
+}
+
+.action-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.action-menu button:last-child {
+  border-bottom: none;
+}
+
+.action-menu button:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  padding-left: 20px; /* Slide effect */
+}
+
+/* Specific Delete Button Style */
+.action-menu button.text-danger:hover {
+  background-color: rgba(244, 63, 94, 0.1);
+  color: var(--danger);
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Edit Modal --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0; /* top/left/right/bottom: 0 */
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px); /* Glass blur effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+}
+
+/* Modal Form Body */
+.modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.modal-input {
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1); /* Primary glow */
+}
+
+/* Modal Footer */
+.modal-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.3); /* Slightly darker footer */
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  border-color: var(--text-muted);
+}
+
+.btn-save {
+  background-color: var(--primary);
+  color: #0f172a; /* Dark text for contrast against yellow */
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(250, 204, 21, 0.2);
+}
+
+.btn-save:hover {
+  background-color: #eab308; /* Darker yellow */
+  transform: translateY(-1px);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), #2563eb);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Column 2: Name & ID Styling */
+.user-name-bold {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.user-id-full {
+  font-family: 'Courier New', monospace; /* Monospace for ID */
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  word-break: break-all; /* Ensures long IDs don't break layout */
+}
+
+/* Modal & Menu Styles (Dark Theme) */
+.action-menu {
+  position: absolute;
+  right: 10px;
+  top: 30px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  z-index: 50;
+  width: 140px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.action-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.action-menu button:hover {
+  background: var(--bg-dark);
+  color: var(--text-main);
+}
+.action-menu button.text-danger:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+.user-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Space between icon and number */
+  
+  margin-left: 12px;
+  padding: 4px 12px;
+  
+  background-color: rgba(255, 255, 255, 0.05); /* Subtle glass effect */
+  border: 1px solid var(--border-color);
+  border-radius: 99px; /* Makes it a pill shape */
+  
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.user-count-pill svg {
+  color: var(--text-muted); /* Icon slightly dimmer than number */
+}

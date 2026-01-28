@@ -1,22 +1,15 @@
 // src/pages/ProductsView.jsx
 import React, { useEffect, useState } from "react";
-import { Plus, Edit2, Trash2, Save, Eye } from "lucide-react";
+import { Plus, Edit2, Trash2, Eye } from "lucide-react"; // Removed unused imports
 import { getProducts, deleteProduct } from "../Api";
 import { decryptResponse } from "../utils/responsedecryption";
 import { useNavigate } from "react-router-dom";
+
 const ProductsView = () => {
   const navigate = useNavigate();
+  
   const [products, setProducts] = useState([]);
-  const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(true);
-
-  const [currentProduct, setCurrentProduct] = useState({
-    id: null,
-    name: "",
-    price: "",
-    category: "",
-    stock: "",
-  });
 
   // ✅ FETCH REAL PRODUCTS
   useEffect(() => {
@@ -35,20 +28,10 @@ const ProductsView = () => {
     fetchProducts();
   }, []);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setCurrentProduct({ ...currentProduct, [name]: value });
-  };
-
+  // ✅ HANDLE EDIT NAVIGATION
   const handleEdit = (product) => {
-    setCurrentProduct({
-      id: product._id,
-      name: product.name,
-      price: product.variations?.[0]?.price?.sellingPrice || "",
-      category: product.category,
-      stock: product.variations?.[0]?.stock || 0,
-    });
-    setIsEditing(true);
+    // We pass { product: product } so the receiver can access location.state.product
+    navigate(`/products/edit/${product._id}`, { state: { product } });
   };
 
   const handleDelete = async (id) => {
@@ -57,23 +40,12 @@ const ProductsView = () => {
 
     try {
       await deleteProduct(id);
-
       // remove from UI instantly
       setProducts((prev) => prev.filter((p) => p._id !== id));
     } catch (err) {
       console.error("Delete failed", err);
       alert("Failed to delete product");
     }
-  };
-
-  const handleSave = (e) => {
-    e.preventDefault();
-    setProducts(
-      products.map((p) =>
-        p._id === currentProduct.id ? { ...p, name: currentProduct.name } : p,
-      ),
-    );
-    setIsEditing(false);
   };
 
   return (
@@ -83,84 +55,16 @@ const ProductsView = () => {
           <h1 className="page-title">Product Management</h1>
           <p className="page-subtitle">Create, update, and manage inventory.</p>
         </div>
-        {!isEditing && (
-          <button
-            className="btn btn-primary"
-            onClick={() => navigate("/products/create")}
-          >
-            <Plus size={16} /> Add Product
-          </button>
-        )}
+        <button
+          className="btn btn-primary"
+          onClick={() => navigate("/products/create")}
+        >
+          <Plus size={16} /> Add Product
+        </button>
       </div>
 
       {loading ? (
         <p style={{ padding: "2rem" }}>Loading products...</p>
-      ) : isEditing ? (
-        <div className="form-card">
-          <h2 style={{ marginBottom: "1.5rem" }}>Edit Product (Quick View)</h2>
-          <form onSubmit={handleSave}>
-            <div className="form-grid">
-              <div className="form-group">
-                <label className="form-label">Product Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={currentProduct.name}
-                  onChange={handleChange}
-                  className="form-input"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Price</label>
-                <input
-                  type="number"
-                  name="price"
-                  value={currentProduct.price}
-                  onChange={handleChange}
-                  className="form-input"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Category</label>
-                <input
-                  type="text"
-                  name="category"
-                  value={currentProduct.category}
-                  onChange={handleChange}
-                  className="form-input"
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Stock Level</label>
-                <input
-                  type="number"
-                  name="stock"
-                  value={currentProduct.stock}
-                  onChange={handleChange}
-                  className="form-input"
-                />
-              </div>
-            </div>
-
-            <div className="form-actions">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setIsEditing(false)}
-              >
-                Cancel
-              </button>
-              <button type="submit" className="btn btn-primary">
-                <Save size={16} /> Update Product
-              </button>
-            </div>
-          </form>
-        </div>
       ) : (
         <div className="table-container">
           <table className="data-table">
@@ -170,7 +74,6 @@ const ProductsView = () => {
                 <th>Name</th>
                 <th>Category</th>
                 <th>View</th>
-
                 <th>Price</th>
                 <th>Stock</th>
                 <th style={{ textAlign: "right" }}>Actions</th>
@@ -186,9 +89,9 @@ const ProductsView = () => {
                   <td>{product.category}</td>
                   <td
                     style={{ cursor: "pointer" }}
-                    onClick={() => navigate(`/products/preview/${product._id}`,{ state: { product } } )}
+                    onClick={() => navigate(`/products/preview/${product._id}`, { state: { product } })}
                   >
-                    <Eye />
+                    <Eye size={18} />
                   </td>
                   <td className="text-yellow">
                     ₹{product.variations?.[0]?.price?.sellingPrice ?? 0}
@@ -222,7 +125,7 @@ const ProductsView = () => {
               {products.length === 0 && (
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="7"
                     style={{ textAlign: "center", padding: "2rem" }}
                   >
                     No products found.

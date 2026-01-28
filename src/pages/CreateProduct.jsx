@@ -6,13 +6,15 @@ import VariationDetailsForm from "../components/product/VariationDetailsForm";
 import SeoForm from "../components/product/SeoForm";
 import { 
   createProduct, 
+  updateProduct,    // 👈 Added
+  getProductById,   // 👈 Added
   fetchVendors, 
   fetchCategories, 
   fetchProductStatuses, 
   fetchBadges, 
   fetchAudiences 
 } from "../Api";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom"; // 👈 Added hooks
 
 // --- Helpers ---
 const slugify = (text) => {
@@ -37,7 +39,12 @@ const PopupMessage = ({ message, isError, visible }) => {
 
 // --- Main Component ---
 const CreateProduct = () => {
-  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { id } = useParams();       // 👈 Get ID (if editing)
+  const location = useLocation();   // 👈 Get passed state
+  const isEditMode = Boolean(id);   // 👈 Determine Mode
+
+  const [loading, setLoading] = useState(isEditMode); // Start loading true if editing
   const [popup, setPopup] = useState({ message: "", isError: false, visible: false });
   const [editingImageIndex, setEditingImageIndex] = useState(null);
 
@@ -75,7 +82,7 @@ const CreateProduct = () => {
     name: "", slug: "", category: "", subCategory: "",
     vendorId: "", vendorName: "", publishStatus: "Draft",
     badges: ["POPULAR_PRODUCTS"], targetAudience: "All", brand: "", highlightHeading: "",
-    seoKeywordsInput: "", internalTagsInput: "",
+    seoKeywordsInput: "", internalTagsInput: "", warrantyYears: "", returnPolicyDays: "",
     productColors: [], variationData: {}, 
   }), []);
 
@@ -93,6 +100,92 @@ const CreateProduct = () => {
       setCurrentVariationHex(null);
     }
   }, [formData.productColors, currentVariationHex]);
+
+  // ✅ NEW: LOAD EDIT DATA EFFECT
+  useEffect(() => {
+    if (!isEditMode) return;
+
+    const initEditData = async () => {
+      try {
+        let product = location.state?.product;
+
+        // Fallback to API if no state passed
+        if (!product) {
+          const res = await getProductById(id);
+          product = res.product || res;
+        }
+
+        // 1. Reconstruct Product Colors
+        // Backend stores variations array. Each variation has a 'productColors' object inside it.
+        const colors = product.variations.map(v => ({
+          hex: v.productColors.hex, 
+          isPrime: v.productColors.isPrime || false
+        }));
+
+        // 2. Reconstruct Variation Data Map
+        const varDataMap = {};
+        product.variations.forEach(v => {
+          const hex = v.productColors.hex;
+          varDataMap[hex] = {
+            stock: v.stock,
+            inStock: v.inStock,
+            price: {
+              mrp: v.price.mrp,
+              sellingPrice: v.price.sellingPrice,
+              discountPercent: v.price.discountPercent,
+              currency: v.price.currency
+            },
+            images: v.images || [],
+            specifications: v.specifications || [],
+            story: v.description?.story || "",
+            details: v.description?.details || "",
+            styleNote: v.description?.styleNote || "",
+            // These top-level props might need to be stored per variation in your UI state structure
+            // depending on how you want to edit them, but typically warranty is product-level.
+            // For now we just load them into the form state below.
+            
+            tempImageUrl: "", tempImageAlt: "", tempImageIsPrimary: false, tempSpecKey: "", tempSpecValue: ""
+          };
+        });
+
+        // 3. Set Primary Color for UI
+        const primaryColor = colors.find(c => c.isPrime)?.hex || colors[0]?.hex;
+        
+        // 4. Update Form State
+        setFormData({
+          name: product.name || "",
+          slug: product.slug || "",
+          category: product.category || "",
+          subCategory: product.subCategory || "",
+          vendorId: product.vendorId || "",
+          vendorName: product.vendorName || "",
+          publishStatus: product.publishStatus || "Draft",
+          badges: product.badges || [],
+          targetAudience: product.targetAudience || "All",
+          brand: product.brand || "",
+          highlightHeading: product.highlightHeading || "",
+          warrantyYears: product.warrantyYears || "", 
+          returnPolicyDays: product.returnPolicyDays || "",
+          seoKeywordsInput: product.keywords ? product.keywords.join(", ") : "",
+          internalTagsInput: product.tags ? product.tags.join(", ") : "",
+          productColors: colors,
+          variationData: varDataMap
+        });
+        
+        // Update tabs immediately
+        setCurrentVariationHex(primaryColor);
+
+      } catch (error) {
+        console.error("Error loading product:", error);
+        showPopup("Failed to load product details", true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initEditData();
+  }, [id, isEditMode, location.state]);
+
 
   // --- Handlers ---
   const showPopup = (message, isError = false) => {
@@ -230,8 +323,6 @@ const CreateProduct = () => {
   };
 
   // --- Images ---
-  
-  // FIX: This function was missing in previous turn
   const handleCancelEdit = () => {
     setEditingImageIndex(null);
     // Clear temp fields
@@ -339,8 +430,6 @@ const CreateProduct = () => {
                 },
             };
         });
-
-        const primaryVar = formData.variationData[primaryColorCheck.hex];
         const productData = {
             name: formData.name,
             brand: formData.brand,
@@ -349,8 +438,8 @@ const CreateProduct = () => {
             badges: formData.badges,
             targetAudience: formData.targetAudience,
             highlightHeading: formData.highlightHeading,
-            warrantyYears: Number(primaryVar.warrantyYears) || 0,
-            returnPolicyDays: Number(primaryVar.returnPolicyDays) || 7,
+            warrantyYears: Number(formData.warrantyYears) || 0,
+            returnPolicyDays: Number(formData.returnPolicyDays) || 7,
             variations: variations,
             vendorId: formData.vendorId,
             vendorName: formData.vendorName,
@@ -359,19 +448,25 @@ const CreateProduct = () => {
             tags: tags,
             addedBy: "admin", 
         };
-
-        await createProduct(productData);
-        showPopup("Product Created Successfully! (Check Console)");
-
-        // ✅ CLEAR FORM DATA HERE
-        setFormData(initialFormData);       // Reset main form
-        setCurrentVariationHex(null);       // Reset color tabs
-        setNewColor({ hex: "#4f46e5", isPrime: false }); // Reset color picker
-        setEditingImageIndex(null);         // Clear any image edit state
+        // ✅ SWITCH BETWEEN UPDATE AND CREATE
+        if (isEditMode) {
+          await updateProduct(id, productData);
+          showPopup("Product Updated Successfully!");
+          // Optional: redirect after short delay
+          setTimeout(() => navigate("/products"), 1500); 
+        } else {
+          await createProduct(productData);
+          showPopup("Product Created Successfully!");
+          // Clear Form Only on Create
+          setFormData(initialFormData);      
+          setCurrentVariationHex(null);      
+          setNewColor({ hex: "#4f46e5", isPrime: false }); 
+          setEditingImageIndex(null);        
+        }
 
     } catch (error) {
         console.error(error);
-        showPopup("Failed to create product", true);
+        showPopup(`Failed to ${isEditMode ? "update" : "create"} product`, true);
     } finally {
         setLoading(false);
     }
@@ -379,7 +474,6 @@ const CreateProduct = () => {
 
   const currentVariation = formData.variationData[currentVariationHex] || getInitialVariationData();
   const isCurrentVariationPrimary = formData.productColors.find((c) => c.hex === currentVariationHex)?.isPrime || false;
-const navigate=useNavigate();
   return (
     <div>
       <div className="products-header">
@@ -400,8 +494,11 @@ const navigate=useNavigate();
         >
           ← Back
         </button>
-           <h1 className="page-title">Create Product</h1>
-           <p className="page-subtitle">Add new inventory with multi-color variations.</p>
+           {/* ✅ DYNAMIC TITLE */}
+           <h1 className="page-title">{isEditMode ? "Edit Product" : "Create Product"}</h1>
+           <p className="page-subtitle">
+             {isEditMode ? `Updating Product #${id.slice(-6)}` : "Add new inventory with multi-color variations."}
+           </p>
 
         </div>
       </div>
@@ -433,14 +530,14 @@ const navigate=useNavigate();
             onEditImage={handleEditImage}
             onRemoveImage={handleRemoveImage}
             editingImageIndex={editingImageIndex}
-            onCancelEditImage={handleCancelEdit} // This is now defined!
+            onCancelEditImage={handleCancelEdit} 
         />
 
         <SeoForm formData={formData} onChange={handleInputChange} />
 
         <div className="submit-container">
             <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? "Saving..." : "Create Product"}
+                {loading ? "Saving..." : (isEditMode ? "Update Product" : "Create Product")}
             </button>
         </div>
       </form>

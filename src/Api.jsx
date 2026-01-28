@@ -6,7 +6,7 @@ import axios from "axios";
 // ⚠️ IMPORTANT: Set your Base URL
 // Replace with the actual URL of your backend API
 // ------------------------------------------------------------------
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = "http://192.168.29.147:5000"; 
 // const BASE_URL = "http://10.81.113.77:5000";
 
 // Utility function to get the base configuration for API calls
@@ -95,7 +95,7 @@ export const createProduct = async (productData) => {
 export const updateProduct = async (productId, updateData) => {
   try {
     const response = await axios.put(
-      `${BASE_URL}/${productId}`,
+      `${BASE_URL}/api/products/${productId}`, // ✅ FIXED
       updateData,
       getConfig(true),
     );
@@ -108,6 +108,7 @@ export const updateProduct = async (productId, updateData) => {
     throw error.response?.data || error.message;
   }
 };
+
 
 export const updateProductStatus = async (productId, publishStatus) => {
   try {
@@ -268,5 +269,47 @@ export const deleteImageApi = async (publicId) => {
   } catch (error) {
     console.error("Delete API Error:", error);
     throw error;
+  }
+};
+// ==========================================
+// 👥 ADMIN USERS API (PAGINATED + CRUD)
+// ==========================================
+
+export const fetchAdminUsers = async (page = 1) => {
+  const res = await axios.get(
+    `${BASE_URL}/api/admin/users?page=${page}`
+  );
+
+  return {
+    users: res.data.users || [],
+    totalPages: res.data.totalPages || 1,
+    totalUsers: res.data.totalUsers || 0,
+    page: res.data.page || 1,
+  };
+};
+
+export const updateUserById = async (id, data) => {
+  const res = await axios.put(
+    `${BASE_URL}/api/admin/users/${id}`,
+    data
+  );
+  return res.data.user;
+};
+
+export const deleteUserById = async (id) => {
+  await axios.delete(`${BASE_URL}/api/admin/users/${id}`);
+};
+
+// ✅ Add this function to fetch a single product by ID for editing
+export const getProductById = async (id) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/api/products/${id}`);
+    return response.data;
+  } catch (error) {
+    console.error(
+      `Error fetching product ${id}:`,
+      error.response?.data || error.message
+    );
+    throw error.response?.data || error.message;
   }
 };
