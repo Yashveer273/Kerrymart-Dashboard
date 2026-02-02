@@ -313,3 +313,27 @@ export const getProductById = async (id) => {
     throw error.response?.data || error.message;
   }
 };
+// ==========================================
+// 📊 ANALYTICS API
+// ==========================================
+// Fetch Overview (Total Revenue, Users, Trends)
+export const fetchAnalyticsOverview = async () => {
+  try {
+    const response = await axios.get(`${BASE_URL}/api/analytics/overview`);
+    return response.data;
+  } catch (error) {
+    console.error("API Error (Overview):", error);
+    throw error;
+  }
+};
+
+// Fetch Timeline (Graph Data)
+export const fetchAnalyticsTimeline = async (params) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/api/analytics/timeline`, { params });
+    return response.data;
+  } catch (error) {
+    console.error("API Error (Timeline):", error);
+    throw error;
+  }
+};

@@ -9,6 +9,7 @@ import ShopView from "./pages/ShopView";
 import CreateProduct from "./pages/CreateProduct";
 import ProductPreview from "./pages/ProductPreview";
 import CustomersView from "./pages/CustomersView";
+import AnalyticsView from "./pages/AnalyticsView";
 /* Placeholder Component */
 const Placeholder = ({ title }) => (
   <div
@@ -35,7 +36,7 @@ export default function App() {
       <Route path="/" element={<DashboardLayoutWrapper />}>
         <Route index element={<DashboardHome />} />
         <Route path="dashboard" element={<DashboardHome />} />
-        <Route path="analytics" element={<Placeholder title="Analytics" />} />
+        <Route path="analytics" element={<AnalyticsView />} />
         <Route path="products" element={<ProductsView />} />
         <Route path="products/create" element={<CreateProduct />} />
         <Route path="products/edit/:id" element={<CreateProduct />} />
