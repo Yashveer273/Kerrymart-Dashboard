@@ -1,339 +1,384 @@
-// src/Api.jsx
-import axios from "axios";
-// import { decryptResponse } from "../utils/responsedecryption"; // Make sure this path exists or comment it out if not needed yet.
+  // src/Api.jsx
+  import axios from "axios";
+  
+  // ------------------------------------------------------------------
+  // ⚠️ IMPORTANT: Set your Base URL
+  // Replace with the actual URL of your backend API
+  // ------------------------------------------------------------------
 
-// ------------------------------------------------------------------
-// ⚠️ IMPORTANT: Set your Base URL
-// Replace with the actual URL of your backend API
-// ------------------------------------------------------------------
-const BASE_URL = "http://192.168.29.147:5000"; 
-// const BASE_URL = "http://10.81.113.77:5000";
+  const BASE_URL = "http://192.168.29.147:5000"; 
+  // const BASE_URL = "http://10.81.113.77:5000";
 
-// Utility function to get the base configuration for API calls
-const getConfig = (isAdmin = false) => {
-  const config = {
-    headers: {
-      "Content-Type": "application/json",
-      ...(isAdmin && { role: "admin" }),
-    },
-  };
-  return config;
-};
-
-export const getConfig2 = (authRequired) => {
-  const config = {
-    headers: {
-      "Content-Type": "application/json",
-    },
+  // Utility function to get the base configuration for API calls
+  const getConfig = (isAdmin = false) => {
+    const config = {
+      headers: {
+        "Content-Type": "application/json",
+        ...(isAdmin && { role: "admin" }),
+      },
+    };
+    return config;
   };
 
-  if (authRequired) {
-    const token =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTJjNzE4YWE0NzllNGY5N2NhMjMxMmMiLCJpYXQiOjE3NjQ1MjAzMzAsImV4cCI6MTc2NTEyNTEzMH0.zXJnKKIB-xkK2-ZVD2UvOslnDuciv5yNhkBXvyZfpOQ";
-    if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
+  export const getConfig2 = (authRequired) => {
+    const config = {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    };
+
+    if (authRequired) {
+      const token =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTJjNzE4YWE0NzllNGY5N2NhMjMxMmMiLCJpYXQiOjE3NjQ1MjAzMzAsImV4cCI6MTc2NTEyNTEzMH0.zXJnKKIB-xkK2-ZVD2UvOslnDuciv5yNhkBXvyZfpOQ";
+      if (token) {
+        config.headers["Authorization"] = `Bearer ${token}`;
+      }
+    }
+
+    return config;
+  };
+
+  // ==========================================
+  // 🚀 PUBLIC API CALLS
+  // ==========================================
+
+  // export const getProducts = async (params = {}) => {
+  //   try {
+  //     const response = await axios.get(`${BASE_URL}/api/products`, { params });
+  //     return response.data;
+  //   } catch (error) {
+  //     console.error(
+  //       "Error fetching products:",
+  //       error.response?.data || error.message,
+  //     );
+  //     throw error.response?.data || error.message;
+  //   }
+  // };
+  export const getProductsAdmin = async (params = {}) => {
+    try {
+      const response = await axios.get(`${BASE_URL}/api/products/getproductsadmin`, { params });
+      return response.data;
+    } catch (error) {
+      console.error(
+        "Error fetching products:",
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+  
+  export const getProductBySlug = async (slug) => {
+    try {
+      const response = await axios.get(`${BASE_URL}/slug${slug}`);
+
+      return response.data;
+    } catch (error) {
+      console.error(
+        `Error fetching product with slug ${slug}:`,
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+  // ==========================================
+  // 🔒 ADMIN API CALLS
+  // ==========================================
+
+  export const createProduct = async (productData) => {
+    console.log(JSON.stringify(productData));
+    try {
+      const response = await axios.post(
+        `${BASE_URL}/api/products`,
+        productData,
+        getConfig(true),
+      );
+      return response.data;
+    } catch (error) {
+      console.error(
+        "Error creating product:",
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+  export const updateProduct = async (productId, updateData) => {
+    try {
+      const response = await axios.put(
+        `${BASE_URL}/api/products/${productId}`, // ✅ FIXED
+        updateData,
+        getConfig(true),
+      );
+      return response.data;
+    } catch (error) {
+      console.error(
+        `Error updating product ${productId}:`,
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+
+  export const updateProductStatus = async (productId, publishStatus) => {
+    try {
+      const response = await axios.patch(
+        `${BASE_URL}/status/${productId}`,
+        { publishStatus },
+        getConfig(true),
+      );
+      return response.data;
+    } catch (error) {
+      console.error(
+        `Error updating product status ${productId}:`,
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+  export const deleteProduct = async (productId) => {
+    try {
+      const response = await axios.delete(
+        `${BASE_URL}/api/products/${productId}`,
+        getConfig(true),
+      );
+      return response.data;
+    } catch (error) {
+      console.error(
+        `Error deleting product ${productId}:`,
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+  export const buyProduct = async (purchaseData) => {
+    try {
+      const response = await axios.post(
+        `${BASE_URL}/api/productb/buy`,
+        purchaseData,
+        getConfig2(true),
+      );
+      return response.data;
+    } catch (error) {
+      console.error(
+        "Error while purchasing product:",
+        error.response?.data || error.message,
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+
+  export async function fetchSearchSuggestions(searchTerm) {
+    if (!searchTerm || searchTerm.length < 2) return [];
+    try {
+      const res = await fetch(
+        `${BASE_URL}/api/productsSearch/search-suggestions?q=${encodeURIComponent(searchTerm)}`,
+      );
+      if (!res.ok) throw new Error("Failed to fetch suggestions");
+      const data = await res.json();
+      return data || [];
+    } catch (err) {
+      console.error("Error fetching suggestions:", err);
+      return [];
     }
   }
 
-  return config;
-};
-
-// ==========================================
-// 🚀 PUBLIC API CALLS
-// ==========================================
-
-export const getProducts = async (params = {}) => {
-  try {
-    const response = await axios.get(`${BASE_URL}/api/products`, { params });
-    return response.data;
-  } catch (error) {
-    console.error(
-      "Error fetching products:",
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
+  export async function fetchSearchProducts(searchQuery) {
+    try {
+      const res = await fetch(
+        `${BASE_URL}/api/productsSearch/search?q=${encodeURIComponent(searchQuery)}`,
+      );
+      if (!res.ok) throw new Error("Failed to fetch search results");
+      const data = await res.json();
+      // const results = await decryptResponse(data); // Uncomment if using decryption
+      const results = data; // Assuming data is plain JSON for now if utils missing
+      return results.products || (Array.isArray(results) ? results : []);
+    } catch (err) {
+      console.error("Error fetching search results:", err);
+      return [];
+    }
   }
-};
 
-export const getProductBySlug = async (slug) => {
-  try {
-    const response = await axios.get(`${BASE_URL}/${slug}`);
-    console.log(response);
+  // ==========================================================
+  // 👇 NEW HELPERS FOR UI (Append these to your file)
+  // ==========================================================
 
-    return response.data;
-  } catch (error) {
-    console.error(
-      `Error fetching product with slug ${slug}:`,
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
-  }
-};
-
-// ==========================================
-// 🔒 ADMIN API CALLS
-// ==========================================
-
-export const createProduct = async (productData) => {
-  console.log(JSON.stringify(productData));
-  try {
-    const response = await axios.post(
-      `${BASE_URL}/api/products`,
-      productData,
-      getConfig(true),
-    );
-    return response.data;
-  } catch (error) {
-    console.error(
-      "Error creating product:",
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
-  }
-};
-
-export const updateProduct = async (productId, updateData) => {
-  try {
-    const response = await axios.put(
-      `${BASE_URL}/api/products/${productId}`, // ✅ FIXED
-      updateData,
-      getConfig(true),
-    );
-    return response.data;
-  } catch (error) {
-    console.error(
-      `Error updating product ${productId}:`,
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
-  }
-};
-
-
-export const updateProductStatus = async (productId, publishStatus) => {
-  try {
-    const response = await axios.patch(
-      `${BASE_URL}/status/${productId}`,
-      { publishStatus },
-      getConfig(true),
-    );
-    return response.data;
-  } catch (error) {
-    console.error(
-      `Error updating product status ${productId}:`,
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
-  }
-};
-
-export const deleteProduct = async (productId) => {
-  try {
-    const response = await axios.delete(
-      `${BASE_URL}/api/products/${productId}`,
-      getConfig(true),
-    );
-    return response.data;
-  } catch (error) {
-    console.error(
-      `Error deleting product ${productId}:`,
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
-  }
-};
-
-export const buyProduct = async (purchaseData) => {
-  try {
-    const response = await axios.post(
-      `${BASE_URL}/api/productb/buy`,
-      purchaseData,
-      getConfig2(true),
-    );
-    return response.data;
-  } catch (error) {
-    console.error(
-      "Error while purchasing product:",
-      error.response?.data || error.message,
-    );
-    throw error.response?.data || error.message;
-  }
-};
-
-export async function fetchSearchSuggestions(searchTerm) {
-  if (!searchTerm || searchTerm.length < 2) return [];
-  try {
-    const res = await fetch(
-      `${BASE_URL}/api/productsSearch/search-suggestions?q=${encodeURIComponent(searchTerm)}`,
-    );
-    if (!res.ok) throw new Error("Failed to fetch suggestions");
-    const data = await res.json();
-    return data || [];
-  } catch (err) {
-    console.error("Error fetching suggestions:", err);
-    return [];
-  }
-}
-
-export async function fetchSearchProducts(searchQuery) {
-  try {
-    const res = await fetch(
-      `${BASE_URL}/api/productsSearch/search?q=${encodeURIComponent(searchQuery)}`,
-    );
-    if (!res.ok) throw new Error("Failed to fetch search results");
-    const data = await res.json();
-    // const results = await decryptResponse(data); // Uncomment if using decryption
-    const results = data; // Assuming data is plain JSON for now if utils missing
-    return results.products || (Array.isArray(results) ? results : []);
-  } catch (err) {
-    console.error("Error fetching search results:", err);
-    return [];
-  }
-}
-
-// ==========================================================
-// 👇 NEW HELPERS FOR UI (Append these to your file)
-// ==========================================================
-
-export const fetchVendors = async () => {
-  // Replace with real API call: return axios.get(`${BASE_URL}/api/vendors`).then(res => res.data);
-  return [
-    { id: "VEN-2023-A789", name: "Global Distributors Inc." },
-    { id: "VEN-2024-B101", name: "Tech Solutions LLC" },
-    { id: "VEN-2024-C202", name: "Cosmetic Kings India" },
-    { id: "VEN-2025-D303", name: "Fashion Forward Co." },
-  ];
-};
-
-export const fetchCategories = async () => {
-  return [
-    { name: "Electronics" },
-    { name: "Mobile Phones & Accessories" },
-    { name: "Clothing & Apparel" },
-    { name: "Beauty, Health & Personal Care (Cosmetics)" },
-    { name: "Home & Kitchen" },
-    { name: "Books & Media" },
-  ];
-};
-
-export const fetchProductStatuses = async () => {
-  return ["Draft", "Pending Review", "Published", "Archived"];
-};
-
-export const fetchBadges = async () => {
-  return [
-    "POPULAR_PRODUCTS",
-    "BEST_SELLERS",
-    "FLASH_SALE",
-    "MOST_POPULAR_PRODUCTS",
-  ];
-};
-
-export const fetchAudiences = async () => {
-  return [
-    { label: "All", value: "All" },
-    { label: "Men", value: "Men" },
-    { label: "Women", value: "Women" },
-    { label: "Kids", value: "Kids" },
-  ];
-};
-export const uploadImageFile = async (file) => {
-  const formData = new FormData();
-  formData.append("image", file);
-
-  try {
-    const response = await axios.post(
-      `${BASE_URL}/api/cloudinary/upload-image`,
-      formData,
-      {
-        headers: { "Content-Type": "multipart/form-data" },
-      },
-    );
-    return response.data; // Returns { success, url, publicId }
-  } catch (error) {
-    console.error("Upload API Error:", error);
-    throw error;
-  }
-};
-
-// ✅ 3. Delete Image
-export const deleteImageApi = async (publicId) => {
-  try {
-    const response = await axios.delete(
-      `${BASE_URL}/api/cloudinary/delete-image`,
-      {
-        data: { publicId }, // Axios sends body in 'data' for DELETE requests
-      },
-    );
-    return response.data;
-  } catch (error) {
-    console.error("Delete API Error:", error);
-    throw error;
-  }
-};
-// ==========================================
-// 👥 ADMIN USERS API (PAGINATED + CRUD)
-// ==========================================
-
-export const fetchAdminUsers = async (page = 1) => {
-  const res = await axios.get(
-    `${BASE_URL}/api/admin/users?page=${page}`
-  );
-
-  return {
-    users: res.data.users || [],
-    totalPages: res.data.totalPages || 1,
-    totalUsers: res.data.totalUsers || 0,
-    page: res.data.page || 1,
+  export const fetchVendors = async () => {
+    // Replace with real API call: return axios.get(`${BASE_URL}/api/vendors`).then(res => res.data);
+    return [
+      { id: "VEN-2023-A789", name: "Global Distributors Inc." },
+      { id: "VEN-2024-B101", name: "Tech Solutions LLC" },
+      { id: "VEN-2024-C202", name: "Cosmetic Kings India" },
+      { id: "VEN-2025-D303", name: "Fashion Forward Co." },
+    ];
   };
-};
 
-export const updateUserById = async (id, data) => {
-  const res = await axios.put(
-    `${BASE_URL}/api/admin/users/${id}`,
-    data
-  );
-  return res.data.user;
-};
+  export const fetchCategories = async () => {
+    return [
+      { name: "Electronics" },
+      { name: "Mobile Phones & Accessories" },
+      { name: "Clothing & Apparel" },
+      { name: "Beauty, Health & Personal Care (Cosmetics)" },
+      { name: "Home & Kitchen" },
+      { name: "Books & Media" },
+    ];
+  };
 
-export const deleteUserById = async (id) => {
-  await axios.delete(`${BASE_URL}/api/admin/users/${id}`);
-};
+  export const fetchProductStatuses = async () => {
+    return ["Draft", "Pending Review", "Published", "Archived"];
+  };
 
-// ✅ Add this function to fetch a single product by ID for editing
-export const getProductById = async (id) => {
-  try {
-    const response = await axios.get(`${BASE_URL}/api/products/${id}`);
-    return response.data;
-  } catch (error) {
-    console.error(
-      `Error fetching product ${id}:`,
-      error.response?.data || error.message
+  export const fetchBadges = async () => {
+    return [
+      "POPULAR_PRODUCTS",
+      "BEST_SELLERS",
+      "FLASH_SALE",
+      "MOST_POPULAR_PRODUCTS",
+    ];
+  };
+
+  export const fetchAudiences = async () => {
+    return [
+      { label: "All", value: "All" },
+      { label: "Men", value: "Men" },
+      { label: "Women", value: "Women" },
+      { label: "Kids", value: "Kids" },
+    ];
+  };
+  export const uploadImageFile = async (file) => {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    try {
+      const response = await axios.post(
+        `${BASE_URL}/api/cloudinary/upload-image`,
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        },
+      );
+      return response.data; // Returns { success, url, publicId }
+    } catch (error) {
+      console.error("Upload API Error:", error);
+      throw error;
+    }
+  };
+
+  // ✅ 3. Delete Image
+  export const deleteImageApi = async (publicId) => {
+    try {
+      const response = await axios.delete(
+        `${BASE_URL}/api/cloudinary/delete-image`,
+        {
+          data: { publicId }, // Axios sends body in 'data' for DELETE requests
+        },
+      );
+      return response.data;
+    } catch (error) {
+      console.error("Delete API Error:", error);
+      throw error;
+    }
+  };
+
+  // ==========================================
+  // 👥 ADMIN USERS API (PAGINATED + CRUD)
+  // ==========================================
+
+  export const fetchAdminUsers = async (page = 1) => {
+    const res = await axios.get(
+      `${BASE_URL}/api/admin/users?page=${page}`
     );
-    throw error.response?.data || error.message;
-  }
-};
-// ==========================================
-// 📊 ANALYTICS API
-// ==========================================
-// Fetch Overview (Total Revenue, Users, Trends)
-export const fetchAnalyticsOverview = async () => {
+
+    return {
+      users: res.data.users || [],
+      totalPages: res.data.totalPages || 1,
+      totalUsers: res.data.totalUsers || 0,
+      page: res.data.page || 1,
+    };
+  };
+  
+  export const fetchUserById = async (id) => {
   try {
-    const response = await axios.get(`${BASE_URL}/api/analytics/overview`);
-    return response.data;
+    const res = await axios.get(`${BASE_URL}/api/admin/users/${id}`);
+    return res.data.user;
   } catch (error) {
-    console.error("API Error (Overview):", error);
+    console.error("Error fetching user:", error.response?.data || error.message);
     throw error;
   }
 };
 
-// Fetch Timeline (Graph Data)
-export const fetchAnalyticsTimeline = async (params) => {
-  try {
-    const response = await axios.get(`${BASE_URL}/api/analytics/timeline`, { params });
-    return response.data;
-  } catch (error) {
-    console.error("API Error (Timeline):", error);
-    throw error;
-  }
-};
+
+  export const updateUserById = async (id, data) => {
+    const res = await axios.put(
+      `${BASE_URL}/api/admin/users/${id}`,
+      data
+    );
+    return res.data.user;
+  };
+
+  export const deleteUserById = async (id) => {
+    await axios.delete(`${BASE_URL}/api/admin/users/${id}`);
+  };
+
+  // ✅ Add this function to fetch a single product by ID for editing
+  export const getProductById = async (id,Vid) => {
+    try {
+      const response = await axios.get(`${BASE_URL}/api/products/order?productId=${id}&productVID=${Vid}`);
+      
+      return response.data;
+    } catch (error) {
+      console.error(
+        `Error fetching product ${id}:`,
+        error.response?.data || error.message
+      );
+      throw error.response?.data || error.message;
+    }
+  };
+  // ==========================================
+  // 📊 ANALYTICS API
+  // ==========================================
+  // Fetch Overview (Total Revenue, Users, Trends)
+  export const fetchAnalyticsOverview = async () => {
+    try {
+      const response = await axios.get(`${BASE_URL}/api/analytics/overview`);
+      return response.data;
+    } catch (error) {
+      console.error("API Error (Overview):", error);
+      throw error;
+    }
+  };
+
+  // Fetch Timeline (Graph Data)
+  export const fetchAnalyticsTimeline = async (params) => {
+    try {
+      const response = await axios.get(`${BASE_URL}/api/analytics/timeline`, { params });
+      return response.data;
+    } catch (error) {
+      console.error("API Error (Timeline):", error);
+      throw error;
+    }
+  };
+  // ==========================================
+  // 📦 ADMIN ORDERS TABLE API
+  // ==========================================
+
+  export const fetchAdminOrders = async () => {
+    try {
+      const response = await axios.get(
+        `${BASE_URL}/api/admin/orders`
+      );
+
+      return response.data; 
+      // { success, count, data: [...] }
+    } catch (error) {
+      console.error(
+        "Error fetching admin orders:",
+        error.response?.data || error.message
+      );
+      throw error.response?.data || error.message;
+    }
+  };

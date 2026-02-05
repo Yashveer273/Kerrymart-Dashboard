@@ -1,0 +1,136 @@
+/* src/pages/OrdersView.css */
+
+/* Wrapper handles the scrolling */
+.orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* ✅ Enables X-axis scrolling */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling for touch devices */
+  padding-bottom: 1rem; /* Space for the scrollbar */
+}
+
+/* Force the table to be wide enough to scroll */
+.orders-table-wrapper .data-table {
+  width: 100%;
+  min-width: 1500px; /* ✅ Force a minimum width (adjust based on your columns) */
+  border-collapse: collapse;
+}
+
+/* Prevent text wrapping so columns stay wide */
+.orders-table-wrapper th,
+.orders-table-wrapper td {
+  white-space: nowrap; /* ✅ Keeps text on one line */
+  padding: 1rem;
+}
+
+/* Specific Header Alignments */
+.header-actions {
+  text-align: right;
+ 
+
+  background-color: var(--bg-card); /* Match your background */
+
+}
+
+/* Clickable Cell Styling */
+.cell-clickable {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.cell-clickable:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Actions Column Styling */
+.cell-actions {
+  text-align: right;
+  /* Optional: Make action column sticky on the right */
+  background-color: var(--bg-card); /* Must set background to hide content scrolling behind */
+  border-left: 1px solid var(--border-color);
+}
+
+.actions-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.text-yellow {
+  color: #facc15;
+}
+
+.empty-state-cell {
+  text-align: center;
+  padding: 3rem;
+  color: #94a3b8;
+}
+/* --- MODAL / POPUP STYLES --- */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background-color: var(--bg-card, #1e293b);
+  border: 1px solid var(--border-color, #334155);
+  border-radius: 12px;
+  padding: 1.5rem; /* Reduced padding slightly to match table spacing */
+  width: 90%;
+  max-width: 1200px; /* Made slightly wider to fit table comfortably */
+  max-height: 57vh;
+  min-height: 87vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, #334155);
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--text-main, #fff);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: var(--text-main, #fff);
+}
+
+/* Ensure the reused table fits inside the modal without overflowing weirdly */
+.modal-content .table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color, #334155); /* Match root border */
+  border-radius: 8px;
+}

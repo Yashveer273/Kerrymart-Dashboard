@@ -1,7 +1,7 @@
 // src/pages/ProductsView.jsx
 import React, { useEffect, useState } from "react";
 import { Plus, Edit2, Trash2, Eye } from "lucide-react"; // Removed unused imports
-import { getProducts, deleteProduct } from "../Api";
+import { getProductsAdmin, deleteProduct } from "../Api";
 import { decryptResponse } from "../utils/responsedecryption";
 import { useNavigate } from "react-router-dom";
 
@@ -15,7 +15,7 @@ const ProductsView = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await getProducts();
+        const res = await getProductsAdmin();
         const decrypted = decryptResponse(res.data);
         setProducts(decrypted.products || []);
       } catch (err) {
@@ -75,6 +75,7 @@ const ProductsView = () => {
                 <th>Category</th>
                 <th>View</th>
                 <th>Price</th>
+                <th>Status</th>
                 <th>Stock</th>
                 <th style={{ textAlign: "right" }}>Actions</th>
               </tr>
@@ -82,7 +83,7 @@ const ProductsView = () => {
             <tbody>
               {products.map((product) => (
                 <tr key={product._id}>
-                  <td>#{product._id.slice(-6)}</td>
+                  <td>#{product._id}</td>
                   <td>
                     <strong>{product.name}</strong>
                   </td>
@@ -96,6 +97,7 @@ const ProductsView = () => {
                   <td className="text-yellow">
                     ₹{product.variations?.[0]?.price?.sellingPrice ?? 0}
                   </td>
+                  <td>{product.publishStatus}</td>
                   <td>{product.variations?.[0]?.stock ?? 0} units</td>
                   <td style={{ textAlign: "right" }}>
                     <div

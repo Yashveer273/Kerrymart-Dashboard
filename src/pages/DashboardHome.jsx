@@ -3,7 +3,6 @@ import React from 'react';
 import { DollarSign, Users, ShoppingCart, Activity, MoreHorizontal, Download, Plus } from 'lucide-react';
 import StatCard from '../components/StatCard';
 import SimpleLineChart from '../components/SimpleLineChart';
-import { REVENUE_DATA, RECENT_TRANSACTIONS } from '../data/mockData';
 
 const DashboardHome = () => (
   <div>
@@ -38,7 +37,6 @@ const DashboardHome = () => (
             </div>
             <button className="icon-btn"><MoreHorizontal size={20} /></button>
           </div>
-          <div className="chart-container"><SimpleLineChart data={REVENUE_DATA} color="#facc15" /></div>
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column' }}>
@@ -46,25 +44,7 @@ const DashboardHome = () => (
           <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '1.5rem' }}>Latest financial activity</p>
           
           <div className="transaction-list">
-            {RECENT_TRANSACTIONS.map((item) => (
-              <div key={item.id} className="transaction-item">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                      <div className={`trans-icon ${item.type === 'credit' ? 'bg-green' : 'bg-red'}`}>
-                          {item.id === 1 && '📱'}
-                          {item.id === 2 && '☕'}
-                          {item.id === 3 && '🔄'}
-                          {item.id === 4 && '↩️'}
-                      </div>
-                      <div>
-                          <p style={{ fontWeight: 500 }}>{item.name}</p>
-                          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{item.date}</p>
-                      </div>
-                  </div>
-                  <span style={{ fontWeight: 'bold', color: item.amount > 0 ? 'var(--success)' : 'var(--text-main)' }}>
-                    {item.amount > 0 ? '+' : ''}{item.amount.toFixed(2)}
-                  </span>
-              </div>
-            ))}
+            
           </div>
           <button className="btn btn-secondary" style={{ marginTop: 'auto', justifyContent: 'center', width: '100%', borderColor: 'var(--border-color)' }}>
             View All Transactions

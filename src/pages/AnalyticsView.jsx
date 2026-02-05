@@ -36,6 +36,7 @@ const styles = {
   filterPanel: { marginTop: '12px', padding: '16px', background: '#1e293b', borderRadius: '16px', border: '1px solid #334155' },
   filterChip: (isActive) => ({
     padding: '6px 12px', fontSize: '11px', fontWeight: '700', borderRadius: '8px', border: 'none', cursor: 'pointer', textTransform: 'uppercase', marginRight: '8px',
+    // eslint-disable-next-line no-dupe-keys
     background: isActive ? '#3b82f6' : '#0f172a', color: isActive ? 'white' : '#94a3b8', border: isActive ? 'none' : '1px solid #334155'
   }),
   dropdown: {
@@ -80,6 +81,7 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 // 🧩 SUB-COMPONENTS
 // ==========================================
 
+// eslint-disable-next-line no-unused-vars
 const MetricWidget = ({ title, value, data, color, icon: Icon, trend, timelineLabel }) => (
   <div style={styles.widgetCard}>
     <div style={styles.cornerBadge}>{timelineLabel}</div>
