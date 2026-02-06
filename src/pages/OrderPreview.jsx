@@ -221,7 +221,7 @@ const CopyButton = ({ text }) => {
   );
 };
 
-const ProductShowcase = ({ product }) => {
+const ProductShowcase = ({ product,priceBreakdown }) => {
   const [viewMode, setViewMode] = useState('graphic');
   const [searchTerm, setSearchTerm] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
@@ -243,12 +243,10 @@ const ProductShowcase = ({ product }) => {
     }
     return '';
   }, [currentVariant, manualImage]);
-
   const handleVariationChange = (index) => {
     setActiveIdx(index);
     setManualImage(null);
   };
-
   const baseData = useMemo(() => {
     return [
       { id: 'pid', group: "Global", label: "Product ID", value: product._id },
@@ -272,13 +270,11 @@ const ProductShowcase = ({ product }) => {
       }))
     ];
   }, [product, variations]);
-
   const filteredData = baseData.filter(item => 
     String(item.value).toLowerCase().includes(searchTerm.toLowerCase()) ||
     item.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
     item.group.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
   return (
     <div style={styles.showcaseContainer}>
       <div style={styles.subHeader}>
@@ -366,15 +362,12 @@ const ProductShowcase = ({ product }) => {
                     <span style={{ fontSize: '8px', color: '#111827', backgroundColor: '#fbbf24', padding: '1px 8px', borderRadius: '3px', fontWeight: 'bold' }}>{product.brand}</span>
                     <span style={{ fontSize: '8px', color: '#64748b', border: '1px solid #334155', padding: '1px 5px', borderRadius: '3px' }}>{product.category}</span>
                   </div>
-                  
-                  <h1 style={{ fontSize: '42px', fontWeight: '900', margin: '4px 0', color: '#fff', letterSpacing: '-0.02em' }}>{product.name}</h1>
-                  
+                  <h1 style={{ fontSize: '42px', fontWeight: '900', margin: '4px 0', color: '#fff', letterSpacing: '-0.02em' }}>{product.name}</h1> 
                   <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginTop: '4px' }}>
                     <p style={{ fontSize: '10px', color: '#64748b', fontWeight: 'bold', letterSpacing: '0.1em' }}>SKU: {currentVariant.sku}</p>
                     <div style={{ width: '1px', height: '10px', backgroundColor: '#334155' }}></div>
                     <p style={{ fontSize: '10px', color: '#64748b', fontWeight: 'bold' }}>CLASS: {product.category}</p>
                   </div>
-
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '16px' }}>
                     <span style={{ fontSize: '9px', fontWeight: 'bold', color: '#475569', textTransform: 'uppercase' }}>Tags:</span>
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -405,9 +398,15 @@ const ProductShowcase = ({ product }) => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderLeft: '1px solid #1e293b', paddingLeft: '24px' }}>
                     <h3 style={{ ...styles.labelMini, color: '#fbbf24' }}>Pricing Logic</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                      <p style={{ fontSize: '11px', color: '#94a3b8' }}>Selling Price — <span style={{ color: '#fbbf24', fontWeight: 'bold' }}>{currentVariant.price.currency} {currentVariant.price.sellingPrice.toLocaleString()}</span></p>
+                      <p style={{ fontSize: '11px', color: '#94a3b8' }}>Current Selling Price — <span style={{ color: '#fbbf24', fontWeight: 'bold' }}>{currentVariant.price.currency} {currentVariant.price.sellingPrice.toLocaleString()}</span></p>
                       <p style={{ fontSize: '11px', color: '#94a3b8' }}>MRP — <span style={{ color: '#64748b', textDecoration: 'line-through' }}>{currentVariant.price.currency} {currentVariant.price.mrp.toLocaleString()}</span></p>
                       <p style={{ fontSize: '11px', color: '#94a3b8' }}>Discount Percentage — <span style={{ color: '#10b981', fontWeight: 'bold' }}>{currentVariant.price.discountPercentage}% OFF</span></p>
+                    </div>
+                    <h3 style={{ ...styles.labelMini, color: '#fbbf24' }}>Pricing Logic At Booking Time</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <p style={{ fontSize: '11px', color: '#94a3b8' }}>Order Price — <span style={{ color: '#fbbf24', fontWeight: 'bold' }}>{currentVariant.price.currency} {priceBreakdown.sellingPrice.toLocaleString()}</span></p>
+                      <p style={{ fontSize: '11px', color: '#94a3b8' }}>Order MRP — <span style={{ color: '#64748b', textDecoration: 'line-through' }}>{currentVariant.price.currency} {priceBreakdown.mrp.toLocaleString()}</span></p>
+                      <p style={{ fontSize: '11px', color: '#94a3b8' }}>Order Discount Percentage — <span style={{ color: '#10b981', fontWeight: 'bold' }}>{priceBreakdown.discountPercent}% OFF</span></p>
                     </div>
                   </div>
                 </div>
@@ -564,6 +563,7 @@ export default function OrderPreview() {
     const location = useLocation();
     const navigate = useNavigate();
     const product = location.state.product;
+    const priceBreakdown = location.state.priceBreakdown;
 
   
   return (
@@ -611,7 +611,7 @@ export default function OrderPreview() {
         </div>
       </div>
     </header>
-      <ProductShowcase product={product} />
+      <ProductShowcase product={product} priceBreakdown={priceBreakdown} />
     </div>
   );
 }

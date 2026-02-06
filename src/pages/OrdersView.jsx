@@ -34,8 +34,8 @@ const OrdersView = () => {
     <div>
       <div className="products-header">
         <div>
-          <h1 className="page-title">Product Management</h1>
-          <p className="page-subtitle">Create, update, and manage inventory.</p>
+          <h1 className="page-title">Orders Management</h1>
+          
         </div>
       </div>
 
@@ -49,20 +49,22 @@ const OrdersView = () => {
                 <th>User ID</th>
                 <th>Username</th>
                 <th>Phone number</th>
+                <th>View Details</th>
                 <th>Order ID</th>
+                <th>Shipping Status</th>
+                <th>Payment Status</th>
+                <th>Payment Type</th>
+                <th className="header-actions">Order Status</th>
                 <th>Shipping Address</th>
                 <th>Order Placed</th>
                 <th>Delivered On</th>
-                <th>View Details</th>
                 <th>Types Of Product </th>
                 <th>Total Quantity</th>
                 <th>Refund Applicable</th>
                 <th>Refund Applied</th>
                 <th>Refund Status</th>
-                <th>Payment Type</th>
-                <th>Payment Status</th>
                 <th>Total Amount</th>
-                <th className="header-actions">Order Status</th>
+                
               </tr>
             </thead>
             <tbody>
@@ -95,7 +97,19 @@ const OrdersView = () => {
 
                   <td>{order.shippingUsername}</td>
                   <td>{order.shippingPhone}</td>
+                  <td
+                    onClick={() => setSelectedOrder(order)}
+                    style={{ cursor: "pointer", color: "#facc15" }}
+                  >
+                    <Eye size={18} />
+                  </td>
                   <td>#{order.orderId}</td>
+                  <td>{order.shippingStatus}</td>
+                  <td>{order.paymentType}</td>
+                  <td>{order.paymentStatus}</td>
+                  <td>
+                    <StatusBadge status={order.orderStatus} />
+                  </td>
                   <td>{order.shippingAddress}</td>
                   <td>{new Date(order.orderPlacedOn).toLocaleDateString()}</td>
                   <td>
@@ -104,12 +118,7 @@ const OrdersView = () => {
                       : "-"}
                   </td>
                   {/* Eye Icon opens Modal */}
-                  <td
-                    onClick={() => setSelectedOrder(order)}
-                    style={{ cursor: "pointer", color: "#facc15" }}
-                  >
-                    <Eye size={18} />
-                  </td>
+                  
                   <td
                     className="cell-clickable"
                     onClick={() =>
@@ -124,12 +133,9 @@ const OrdersView = () => {
                   <td>{order.refundApplicable ? "Yes" : "No"}</td>
                   <td>{order.refundApplied ? "Yes" : "No"}</td>
                   <td>{order.refundStatus}</td>
-                  <td>{order.paymentType}</td>
-                  <td>{order.paymentStatus}</td>
+                  
                   <td className="text-yellow">₹{order.totalAmount}</td>
-                  <td>
-                    <StatusBadge status={order.orderStatus} />
-                  </td>
+                  
                 </tr>
               ))}
 
@@ -201,8 +207,7 @@ const OrdersView = () => {
                             navigate(`/order/preview/${item.productId}`, {
                             state: {
                               product: res.data,
-                              productId: item.productId,
-                              productVID: item.productVID,
+                              priceBreakdown: item.priceBreakdown,
                             },
                           });
                           };

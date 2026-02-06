@@ -37,7 +37,7 @@ const SidebarContent = ({ closeMobileMenu }) => {
     { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
     { label: "Analytics", path: "/analytics", icon: BarChart3 },
     { label: "Products", path: "/products", icon: Package },
-    { label: "Buy Product", path: "/shop", icon: ShoppingCart },
+    { label: "Sale Analytics", path: "/shop", icon: ShoppingCart },
     { label: "Customers", path: "/customers", icon: Users },
     { label: "Orders", path: "/orders", icon: ShoppingBag },
     { label: "Invoices", path: "/invoices", icon: FileText },

@@ -2,8 +2,6 @@
 import React from 'react';
 import { DollarSign, Users, ShoppingCart, Activity, MoreHorizontal, Download, Plus } from 'lucide-react';
 import StatCard from '../components/StatCard';
-import SimpleLineChart from '../components/SimpleLineChart';
-
 const DashboardHome = () => (
   <div>
     <div className="page-header">
