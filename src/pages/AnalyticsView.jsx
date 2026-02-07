@@ -1,14 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
-} from 'recharts';
-import { 
-  Users, ShoppingBag, MoreHorizontal, DollarSign, ChevronDown
-} from 'lucide-react';
-
+import {  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { Users, MoreHorizontal, DollarSign, ChevronDown, ShoppingCart } from 'lucide-react';
 // --- IMPORT YOUR API ---
 import { fetchAnalyticsOverview, fetchAnalyticsTimeline } from '../Api';
-
+import StatCard from '../components/StatCard';
 // ==========================================
 // 🎨 STYLES & UI CONFIG
 // ==========================================
@@ -190,37 +185,6 @@ const TimeControls = ({ timeRange, setTimeRange, filterType, setFilterType, filt
   </div>
 );
 
-const ProductList = () => {
-  const TOP_PRODUCTS = [
-    { id: 1, name: 'V-Neck T-Shirt', sales: 124, revenue: '$2,480', trend: '+12%' },
-    { id: 2, name: 'Slim Fit Jeans', sales: 98, revenue: '$4,900', trend: '+5%' },
-  ];
-  return (
-    <div style={{ marginTop: '24px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <h3 style={{ fontSize: '14px', fontWeight: '600', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '1px', margin: 0 }}>Top Products</h3>
-        <span style={{ fontSize: '12px', color: '#8b5cf6', fontWeight: '600' }}>View All</span>
-      </div>
-      <div style={{ background: '#1e293b', borderRadius: '24px', padding: '0 20px', border: '1px solid #334155' }}>
-        {TOP_PRODUCTS.map((prod, idx) => (
-          <div key={prod.id} style={{ ...styles.productItem, borderBottom: idx === TOP_PRODUCTS.length - 1 ? 'none' : '1px solid #334155' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: '#334155', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <ShoppingBag size={18} color="#cbd5e1" />
-              </div>
-              <div><div style={{ fontSize: '14px', fontWeight: '600' }}>{prod.name}</div><div style={{ fontSize: '12px', color: '#94a3b8' }}>{prod.sales} Sold</div></div>
-            </div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '14px', fontWeight: '600' }}>{prod.revenue}</div>
-              <div style={{ fontSize: '11px', color: prod.trend.startsWith('+') ? '#10b981' : '#ef4444' }}>{prod.trend}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
 // ==========================================
 // 🚀 MAIN COMPONENT
 // ==========================================
@@ -287,6 +251,11 @@ const AnalyticsView = () => {
         </div>
         <button style={styles.iconBtn}><MoreHorizontal size={20} /></button>
       </div>
+      <div className="stats-grid">
+      <StatCard title="Total Revenue" value="$45,231.89" trend="+12.5%" trendUp={true} icon={<DollarSign size={24} />} colorClass="text-yellow bg-yellow-dim" />
+      <StatCard title="Active Users" value="12,345" trend="+2.1%" trendUp={true} icon={<Users size={24} />} colorClass="text-blue bg-blue-dim" />
+      <StatCard title="Orders" value="1,893" trend="-0.4%" trendUp={false} icon={<ShoppingCart size={24} />} colorClass="text-orange bg-orange-dim" />
+    </div>
 
       {/* Controls */}
       <TimeControls 
@@ -327,10 +296,6 @@ const AnalyticsView = () => {
           </div>
         </div>
       </div>
-
-      {/* Product List */}
-      <ProductList />
-
       <div style={{ height: '60px' }}></div>
     </div>
   );

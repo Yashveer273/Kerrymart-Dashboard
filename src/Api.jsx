@@ -372,7 +372,10 @@
         `${BASE_URL}/api/admin/orders`
       );
 
-      return response.data; 
+      return { 
+        data: response.data.data,      // orders array
+        summary: response.data.summary // counts
+      }; 
       // { success, count, data: [...] }
     } catch (error) {
       console.error(

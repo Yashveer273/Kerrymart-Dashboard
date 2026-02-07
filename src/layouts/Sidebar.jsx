@@ -34,7 +34,6 @@ const SidebarContent = ({ closeMobileMenu }) => {
   const location = useLocation();
 
   const menuItems = [
-    { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
     { label: "Analytics", path: "/analytics", icon: BarChart3 },
     { label: "Products", path: "/products", icon: Package },
     { label: "Sale Analytics", path: "/shop", icon: ShoppingCart },

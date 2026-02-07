@@ -3,7 +3,6 @@ import { Routes, Route, Outlet } from "react-router-dom";
 
 import "./App.css";
 import DashboardLayout from "./layouts/DashboardLayout";
-import DashboardHome from "./pages/DashboardHome";
 import ProductsView from "./pages/ProductsView";
 import ShopView from "./pages/ShopView";
 import CreateProduct from "./pages/CreateProduct";
@@ -36,8 +35,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<DashboardLayoutWrapper />}>
-        <Route index element={<DashboardHome />} />
-        <Route path="dashboard" element={<DashboardHome />} />
+        <Route index element={<AnalyticsView />} />
         <Route path="analytics" element={<AnalyticsView />} />
         <Route path="products" element={<ProductsView />} />
         <Route path="products/create" element={<CreateProduct />} />
