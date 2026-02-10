@@ -1,7 +1,12 @@
 // src/pages/OrdersView.jsx
 import React, { useEffect, useState } from "react";
 import { Eye, X } from "lucide-react";
-import { fetchAdminOrders, fetchUserById, getProductById } from "../Api"; // Adjust the import path as needed
+import {
+  fetchAdminOrders,
+  fetchUserById,
+  getProductById,
+  updateOrderStatus,
+} from "../Api"; // Adjust the import path as needed
 import { useNavigate } from "react-router-dom";
 import StatusBadge from "../components/StatusBadge"; // Assuming you have this, otherwise remove
 import "./OrdersView.css";
@@ -15,6 +20,25 @@ const OrdersView = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const handleStatusChange = async (orderId, newStatus) => {
+  try {
+    await updateOrderStatus(orderId, newStatus);
+
+    setOrders((prevOrders) =>
+      prevOrders.map((order) =>
+        order.orderId === orderId
+          ? { ...order, orderStatus: newStatus }
+          : order
+      )
+    );
+
+    alert("Status updated successfully!");
+  } catch (err) {
+    console.error("Failed to update status", err);
+    alert("Error updating status");
+  }
+};
+
   useEffect(() => {
     const fetchOrders = async () => {
       try {
@@ -35,7 +59,6 @@ const OrdersView = () => {
       <div className="products-header">
         <div>
           <h1 className="page-title">Orders Management</h1>
-          
         </div>
       </div>
 
@@ -55,7 +78,8 @@ const OrdersView = () => {
                 <th>Payment Status</th>
                 <th>Payment Type</th>
                 <th className="header-actions">Order Status</th>
-                <th>Shipping Address</th>
+                <th>Shipping Google Address</th>
+                <th>Shipping Manual Address</th>
                 <th>Order Placed</th>
                 <th>Delivered On</th>
                 <th>Types Of Product </th>
@@ -64,7 +88,6 @@ const OrdersView = () => {
                 <th>Refund Applied</th>
                 <th>Refund Status</th>
                 <th>Total Amount</th>
-                
               </tr>
             </thead>
             <tbody>
@@ -107,10 +130,39 @@ const OrdersView = () => {
                   <td>{order.shippingStatus}</td>
                   <td>{order.paymentType}</td>
                   <td>{order.paymentStatus}</td>
-                  <td>
-                    <StatusBadge status={order.orderStatus} />
+                  <td className="header-actions">
+                    <select
+                      // If orderStatus is missing/null, it defaults to "Pending"
+                      value={order.orderStatus || "Pending"}
+                      onChange={(e) =>
+                        handleStatusChange(order.orderId , e.target.value)
+                      }
+                      className="status-select-dropdown"
+                      style={{
+                        backgroundColor: "#1e293b",
+                        color: "#facc15",
+                        border: "1px solid #334155",
+                        borderRadius: "6px",
+                        padding: "5px 10px",
+                        fontSize: "13px",
+                        cursor: "pointer",
+                        outline: "none",
+                        boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                      }}
+                    >
+                      <option value="Pending">Pending</option>
+                      <option value="Delivered">Delivered</option>
+                      <option value="Cancelled">Cancelled</option>
+                      <option value="Returned">Returned</option>
+                    </select>
+
+                    {/* Visual feedback is still helpful */}
+                    <div style={{ marginTop: "8px" }}>
+                      <StatusBadge status={order.orderStatus || "Pending"} />
+                    </div>
                   </td>
-                  <td>{order.shippingAddress}</td>
+                  <td>{order.shippingGoogaleAddress}</td>
+                  <td>{order.shippingManualAddress}</td>
                   <td>{new Date(order.orderPlacedOn).toLocaleDateString()}</td>
                   <td>
                     {order.deliveredOn
@@ -118,7 +170,7 @@ const OrdersView = () => {
                       : "-"}
                   </td>
                   {/* Eye Icon opens Modal */}
-                  
+
                   <td
                     className="cell-clickable"
                     onClick={() =>
@@ -133,9 +185,8 @@ const OrdersView = () => {
                   <td>{order.refundApplicable ? "Yes" : "No"}</td>
                   <td>{order.refundApplied ? "Yes" : "No"}</td>
                   <td>{order.refundStatus}</td>
-                  
+
                   <td className="text-yellow">₹{order.totalAmount}</td>
-                  
                 </tr>
               ))}
 
@@ -205,11 +256,11 @@ const OrdersView = () => {
                               return;
                             }
                             navigate(`/order/preview/${item.productId}`, {
-                            state: {
-                              product: res.data,
-                              priceBreakdown: item.priceBreakdown,
-                            },
-                          });
+                              state: {
+                                product: res.data,
+                                priceBreakdown: item.priceBreakdown,
+                              },
+                            });
                           };
                           a();
                         }}

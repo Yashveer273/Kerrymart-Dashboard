@@ -7,7 +7,7 @@
   // ------------------------------------------------------------------
 
   const BASE_URL = "http://192.168.29.147:5000"; 
-  // const BASE_URL = "http://10.81.113.77:5000";
+  // const BASE_URL = "http://192.168.1.15:5000";
 
   // Utility function to get the base configuration for API calls
   const getConfig = (isAdmin = false) => {
@@ -385,3 +385,28 @@
       throw error.response?.data || error.message;
     }
   };
+
+// ==========================================
+// 🔄 ADMIN UPDATE ORDER STATUS
+// ==========================================
+
+export const updateOrderStatus = async (orderId, orderStatus) => {
+  try {
+    const response = await axios.put(
+      `${BASE_URL}/api/admin/order/status`,
+      {
+        orderId,
+        orderStatus,
+      },
+      getConfig(true) // admin header
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Error updating order status:",
+      error.response?.data || error.message
+    );
+    throw error.response?.data || error.message;
+  }
+};
