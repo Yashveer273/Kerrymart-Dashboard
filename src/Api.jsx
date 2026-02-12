@@ -6,8 +6,8 @@
   // Replace with the actual URL of your backend API
   // ------------------------------------------------------------------
 
-  const BASE_URL = "http://192.168.29.147:5000"; 
-  // const BASE_URL = "http://192.168.1.15:5000";
+  // const BASE_URL = "http://192.168.29.147:5000"; 
+  const BASE_URL = "http://192.168.1.15:5000";
 
   // Utility function to get the base configuration for API calls
   const getConfig = (isAdmin = false) => {
@@ -26,7 +26,6 @@
         "Content-Type": "application/json",
       },
     };
-
     if (authRequired) {
       const token =
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTJjNzE4YWE0NzllNGY5N2NhMjMxMmMiLCJpYXQiOjE3NjQ1MjAzMzAsImV4cCI6MTc2NTEyNTEzMH0.zXJnKKIB-xkK2-ZVD2UvOslnDuciv5yNhkBXvyZfpOQ";
@@ -366,25 +365,29 @@
   // 📦 ADMIN ORDERS TABLE API
   // ==========================================
 
-  export const fetchAdminOrders = async () => {
-    try {
-      const response = await axios.get(
-        `${BASE_URL}/api/admin/orders`
-      );
+ export const fetchAdminOrders = async (page = 1) => {
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/api/admin/orders?page=${page}`
+    );
 
-      return { 
-        data: response.data.data,      // orders array
-        summary: response.data.summary // counts
-      }; 
-      // { success, count, data: [...] }
-    } catch (error) {
-      console.error(
-        "Error fetching admin orders:",
-        error.response?.data || error.message
-      );
-      throw error.response?.data || error.message;
-    }
-  };
+    return {
+      data: response.data.data,           // orders array
+      summary: response.data.summary,     // counts
+      page: response.data.page,           // current page
+      limit: response.data.limit,         // items per page (5)
+      totalPages: response.data.totalPages,
+      totalOrders: response.data.totalOrders,
+    };
+  } catch (error) {
+    console.error(
+      "Error fetching admin orders:",
+      error.response?.data || error.message
+    );
+    throw error.response?.data || error.message;
+  }
+};
+
 
 // ==========================================
 // 🔄 ADMIN UPDATE ORDER STATUS
