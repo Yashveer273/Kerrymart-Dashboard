@@ -127,6 +127,7 @@ const CreateProduct = () => {
         product.variations.forEach(v => {
           const hex = v.productColors.hex;
           varDataMap[hex] = {
+            PV_id:v.PV_id,
             stock: v.stock,
             inStock: v.inStock,
             price: {
@@ -409,6 +410,7 @@ const CreateProduct = () => {
             const vDetails = formData.variationData[colorItem.hex];
             
             return {
+                PV_id:vDetails.PV_id,
                 size: "", 
                 stock: Number(vDetails.stock) || 0,
                 slug: slugify(`${formData.name}-${colorItem.hex}`),
