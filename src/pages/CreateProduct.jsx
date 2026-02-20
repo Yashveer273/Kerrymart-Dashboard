@@ -439,7 +439,7 @@ const CreateProduct = () => {
             targetAudience: formData.targetAudience,
             highlightHeading: formData.highlightHeading,
             warrantyYears: Number(formData.warrantyYears) || 0,
-            returnPolicyDays: Number(formData.returnPolicyDays) || 7,
+            returnPolicyDays: Number(formData.returnPolicyDays) || 10,
             variations: variations,
             vendorId: formData.vendorId,
             vendorName: formData.vendorName,

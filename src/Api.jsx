@@ -6,8 +6,8 @@
   // Replace with the actual URL of your backend API
   // ------------------------------------------------------------------
 
-  // const BASE_URL = "http://192.168.29.147:5000"; 
-  const BASE_URL = "http://192.168.1.15:5000";
+  const BASE_URL = "http://192.168.29.147:5000"; 
+  // const BASE_URL = "http://192.168.1.15:5000";
 
   // Utility function to get the base configuration for API calls
   const getConfig = (isAdmin = false) => {

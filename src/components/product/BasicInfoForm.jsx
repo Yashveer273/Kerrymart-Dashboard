@@ -97,18 +97,6 @@ const BasicInfoForm = ({ formData, onChange }) => {
         </div>
 
         <div className="form-group">
-          <label className="form-label">Return Policy (Days)</label>
-          <input
-            type="number"
-            name="returnPolicyDays"
-            value={formData.returnPolicyDays || ""}
-            onChange={onChange}
-            className="form-input"
-            placeholder="e.g. 7"
-          />
-        </div>
-
-        <div className="form-group">
           <label className="form-label">Category *</label>
           <select
             name="category"
