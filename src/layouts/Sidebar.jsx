@@ -11,7 +11,8 @@ import {
   X, 
   
   Package,       
-  ShoppingCart    
+  ShoppingCart,    
+  ConeIcon
 } from 'lucide-react';
 import kerrymartLogo from '../assets/kerrymart.png';
 import { useNavigate, useLocation } from "react-router-dom";
@@ -38,6 +39,7 @@ const SidebarContent = ({ closeMobileMenu }) => {
     { label: "Products", path: "/products", icon: Package },
     { label: "Sale Analytics", path: "/shop", icon: ShoppingCart },
     { label: "Customers", path: "/customers", icon: Users },
+    { label: "Claim", path: "/claim", icon: ConeIcon },
     { label: "Orders", path: "/orders", icon: ShoppingBag },
     { label: "Invoices", path: "/invoices", icon: FileText },
   ];

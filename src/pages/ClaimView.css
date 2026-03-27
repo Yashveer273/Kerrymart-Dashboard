@@ -1,0 +1,309 @@
+/* Stack IDs vertically in the cells */
+.id-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.id-badge-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(30, 41, 59, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.id-label {
+  color: #475569;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  min-width: 24px;
+}
+
+.id-text {
+  font-family: monospace;
+  font-size: 16px;
+  color: white;
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.copy-btn:hover {
+  color: #fbbf24;
+}
+
+/* Status & Resolution Styling */
+.resolution-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resolution-data {
+  display: flex;
+  flex-direction: column;
+  padding-left: 4px;
+}
+
+.txn-display {
+  font-size: 10px;
+  color: #ffffff;
+  font-family: monospace;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.date-display {
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Product styling */
+.prod-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.prod-name {
+  font-weight: 600;
+  color: #f1f5f9;
+  font-size: 0.85rem;
+}
+.prod-img-sm{
+  width: 70px;
+  height: 70px;
+}
+.action-btns-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Base style for large buttons */
+.btn-approve-lg, 
+.btn-reject-lg {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+}
+
+/* Approve Button: Emerald Green */
+.btn-approve-lg {
+  background-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);
+}
+
+.btn-approve-lg:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-approve-lg:active {
+  transform: translateY(0);
+}
+
+/* Reject Button: Rose Red */
+.btn-reject-lg {
+  background-color: #f43f5e;
+  color: #ffffff;
+  box-shadow: 0 4px 14px 0 rgba(244, 63, 94, 0.3);
+}
+
+.btn-reject-lg:hover {
+  background-color: #e11d48;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+}
+
+.btn-reject-lg:active {
+  transform: translateY(0);
+}
+
+/* Optional: Add a disabled state if you add loading logic later */
+.btn-approve-lg:disabled, 
+.btn-reject-lg:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+/* Modal Overlay */
+.modal-overlay {
+  background: rgba(2, 6, 23, 0.85); /* Deep dark blue-black */
+  backdrop-filter: blur(8px);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Modal Box */
+.approve-modal {
+  background: #1e293b; /* Slate-800 */
+  border: 1px solid #334155;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.text-emerald { color: #10b981; }
+
+.modal-header h3 {
+  color: #f8fafc;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.close-icon {
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.close-icon:hover { color: #f1f5f9; }
+
+/* Body */
+.modal-description {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.product-highlight {
+  display: block;
+  color: #fbbf24; /* Amber-400 */
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Input Styling */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: #475569;
+}
+
+.txn-input {
+  width: 100%;
+  background: #0f172a; /* Slate-950 */
+  border: 2px solid #334155;
+  border-radius: 10px;
+  padding: 12px 12px 12px 40px;
+  color: #f1f5f9;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.txn-input:focus {
+  outline: none;
+  border-color: #fbbf24; /* Yellow focus border */
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.1);
+}
+
+.input-hint {
+  display: block;
+  color: #475569;
+  margin-top: 8px;
+  font-size: 0.75rem;
+}
+
+/* Footer Buttons */
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f1f5f9;
+}
+
+.confirm-btn {
+  flex: 2;
+  background: #10b981; /* Matches your Approve button */
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirm-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}

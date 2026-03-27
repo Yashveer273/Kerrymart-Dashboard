@@ -1,6 +1,5 @@
 import React from "react";
 import { Routes, Route, Outlet } from "react-router-dom";
-
 import "./App.css";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProductsView from "./pages/ProductsView";
@@ -11,6 +10,7 @@ import CustomersView from "./pages/CustomersView";
 import AnalyticsView from "./pages/AnalyticsView";
 import OrdersView from "./pages/OrdersView";
 import OrderPreview from "./pages/OrderPreview";
+import ClaimView from "./pages/ClaimView";
 /* Placeholder Component */
 const Placeholder = ({ title }) => (
   <div
@@ -43,6 +43,7 @@ export default function App() {
         <Route path="products/preview/:id" element={<ProductPreview />} />
         <Route path="shop" element={<ShopView />} />
         <Route path="customers" element={<CustomersView />} />
+        <Route path="claim" element={<ClaimView />} />
         <Route path="orders" element={<OrdersView />} />
         <Route path="order/preview/:id" element={<OrderPreview />} />
         <Route path="invoices" element={<Placeholder title="Invoices" />} />

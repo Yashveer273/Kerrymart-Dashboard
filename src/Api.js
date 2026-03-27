@@ -6,7 +6,7 @@
   // Replace with the actual URL of your backend API
   // ------------------------------------------------------------------
 
-  const BASE_URL = "http://192.168.29.147:5000"; 
+  const BASE_URL = "http://192.168.1.8:5000"; 
   // const BASE_URL = "http://192.168.1.15:5000";
 
   // Utility function to get the base configuration for API calls
@@ -411,5 +411,43 @@ export const updateOrderStatus = async (orderId, orderStatus) => {
       error.response?.data || error.message
     );
     throw error.response?.data || error.message;
+  }
+};
+// ===============================
+// CLAIM MANAGEMENT APIS
+// ===============================
+
+// 1. Fetch all claim requests for Admin
+export const fetchAllClaims = async () => {
+  try {
+    const response = await axios.get(`${BASE_URL}/claimApi/admin/claims`);
+    return response.data; // Returns { success: true, data: [...] }
+  } catch (error) {
+    console.error("Error fetching claims:", error);
+    throw error;
+  }
+};
+
+// 2. Approve a claim
+export const approveClaim = async (claimData) => {
+  // claimData should be { purchaseId, PV_id, userId }
+  try {
+    const response = await axios.post(`${BASE_URL}/claimApi/admin/approve`, claimData);
+    return response.data;
+  } catch (error) {
+    console.error("Error approving claim:", error);
+    throw error;
+  }
+};
+
+// 3. Reject a claim
+export const rejectClaim = async (claimData) => {
+  // claimData should be { purchaseId, PV_id, userId }
+  try {
+    const response = await axios.post(`${BASE_URL}/claimApi/admin/reject`, claimData);
+    return response.data;
+  } catch (error) {
+    console.error("Error rejecting claim:", error);
+    throw error;
   }
 };
