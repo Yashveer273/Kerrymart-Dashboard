@@ -14,7 +14,9 @@ import {
   ShoppingCart,    
   ConeIcon,
   CornerUpLeft,
-  RotateCcw
+  RotateCcw,
+  Layout,
+  BellDotIcon
 } from 'lucide-react';
 import kerrymartLogo from '../assets/kerrymart.png';
 import { useNavigate, useLocation } from "react-router-dom";
@@ -41,6 +43,8 @@ const SidebarContent = ({ closeMobileMenu }) => {
     { label: "Products", path: "/products", icon: Package },
     { label: "Sale Analytics", path: "/shop", icon: ShoppingCart },
     { label: "Customers", path: "/customers", icon: Users },
+    { label: "Banner", path: "/banner", icon: Layout},
+    { label: "Notifcations", path: "/notifications", icon: BellDotIcon },
     { label: "Claim", path: "/claim", icon: ConeIcon },
     { label: "Returns", path: "/returns", icon: RotateCcw },
     { label: "Orders", path: "/orders", icon: ShoppingBag },
@@ -125,10 +129,12 @@ export const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
     { name: "Products", path: "/products" },
     { name: "Shop", path: "/shop" },
     { name: "Customers", path: "/customers" },
+    { name: "Banner", path: "/banner" },
     { name: "Orders", path: "/orders" },
     { name: "Invoices", path: "/invoices" },
     { name: "Settings", path: "/settings" },
     { name: "Security", path: "/security" },
+    
   ];
 
   const isActive = (path) => location.pathname.startsWith(path);

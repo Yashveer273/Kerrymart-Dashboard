@@ -12,6 +12,8 @@ import OrdersView from "./pages/OrdersView";
 import OrderPreview from "./pages/OrderPreview";
 import ClaimView from "./pages/ClaimView";
 import ReturnView from "./pages/ReturnView";
+import BannerManagement from "./pages/BannerManagement";
+import NotificationDashboard from "./pages/Notificationcontroller";
 /* Placeholder Component */
 const Placeholder = ({ title }) => (
   <div
@@ -51,6 +53,8 @@ export default function App() {
         <Route path="invoices" element={<Placeholder title="Invoices" />} />
         <Route path="settings" element={<Placeholder title="Settings" />} />
         <Route path="security" element={<Placeholder title="Security" />} />
+        <Route path="banner" element={<BannerManagement />} />
+        <Route path="notifications" element={<NotificationDashboard />} />
       </Route>
     </Routes>
   );

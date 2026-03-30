@@ -488,3 +488,48 @@ export const rejectReturn = async (data) => {
     throw error;
   }
 };
+export const BannerManagementAPI = async (action, data = {}) => {
+  try {
+
+    if (action === "get") {
+      const res = await axios.get(`${BASE_URL}/api/banner/get-banners`);
+      return res.data;
+    }
+
+    if (action === "add") {
+      const res = await axios.post(`${BASE_URL}/api/banner/add-banner`, data);
+      return res.data;
+    }
+
+    if (action === "delete") {
+      const res = await axios.delete(`${BASE_URL}/api/banner/delete-banner/${data.id}`);
+      return res.data;
+    }
+
+  } catch (error) {
+    console.error("Banner API Error:", error);
+    return { success: false, message: error.message };
+  }
+};
+// export const Notificationsend = async (payload) => {
+//   try {
+//     console.log("Sending Notification Payload:", payload);
+
+//     const res = await axios.post(`${BASE_URL}/api/send-notification`, payload, {
+//       headers: {
+//         "Content-Type": "application/json",
+//       },
+//     });
+
+//     console.log("Notification API Response:", res.data);
+
+//     return res.data;
+//   } catch (error) {
+//     console.error("Notification API Error:", error.response || error.message);
+
+//     return {
+//       success: false,
+//       message: error.response?.data?.message || "Failed to send notification",
+//     };
+//   }
+// };
