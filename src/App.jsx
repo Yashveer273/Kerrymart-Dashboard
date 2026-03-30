@@ -11,6 +11,7 @@ import AnalyticsView from "./pages/AnalyticsView";
 import OrdersView from "./pages/OrdersView";
 import OrderPreview from "./pages/OrderPreview";
 import ClaimView from "./pages/ClaimView";
+import ReturnView from "./pages/ReturnView";
 /* Placeholder Component */
 const Placeholder = ({ title }) => (
   <div
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="shop" element={<ShopView />} />
         <Route path="customers" element={<CustomersView />} />
         <Route path="claim" element={<ClaimView />} />
+        <Route path="returns" element={<ReturnView />} />
         <Route path="orders" element={<OrdersView />} />
         <Route path="order/preview/:id" element={<OrderPreview />} />
         <Route path="invoices" element={<Placeholder title="Invoices" />} />

@@ -6,7 +6,7 @@
   // Replace with the actual URL of your backend API
   // ------------------------------------------------------------------
 
-  const BASE_URL = "http://192.168.1.8:5000"; 
+  const BASE_URL = "http://192.168.1.10:5000"; 
   // const BASE_URL = "http://192.168.1.15:5000";
 
   // Utility function to get the base configuration for API calls
@@ -448,6 +448,43 @@ export const rejectClaim = async (claimData) => {
     return response.data;
   } catch (error) {
     console.error("Error rejecting claim:", error);
+    throw error;
+  }
+};
+
+export const fetchAllReturns = async () => {
+  try {
+    const response = await axios.get(`${BASE_URL}/returnApi/all`);
+    return response.data; // Expected: { success: true, data: [...] }
+  } catch (error) {
+    console.error("Error fetching returns:", error);
+    throw error;
+  }
+};
+
+// 2. Approve a Return (Sending Transaction ID)
+// Note: If your backend doesn't have an '/approve' route yet, 
+// you may need to create one or use a general update route.
+export const approveReturn = async (returnId, transectionId) => {
+  try {
+    const response = await axios.post(`${BASE_URL}/returnApi/approve`, {
+      returnId,
+      transectionId,
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error approving return:", error);
+    throw error;
+  }
+};
+
+// 3. Reject / Cancel a Return
+export const rejectReturn = async (data) => {
+  try {
+    const response = await axios.post(`${BASE_URL}/returnApi/cancel`, data);
+    return response.data;
+  } catch (error) {
+    console.error("Error rejecting return:", error);
     throw error;
   }
 };

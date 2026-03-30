@@ -22,7 +22,8 @@ const ClaimView = () => {
   const [claims, setClaims] = useState([]);
   const [loading, setLoading] = useState(true);
   const [copiedId, setCopiedId] = useState("");
-
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
   // Modal States
   const [showApproveModal, setShowApproveModal] = useState(false);
   const [selectedClaim, setSelectedClaim] = useState(null);
@@ -46,6 +47,12 @@ const ClaimView = () => {
     loadData();
   }, []);
 
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentClaims = claims.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(claims.length / itemsPerPage);
+
+  const paginate = (pageNumber) => setCurrentPage(pageNumber);
   const handleCopy = (text) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
@@ -288,6 +295,39 @@ const ClaimView = () => {
           </tbody>
         </table>
       </div>
+      
+        {/* --- PAGINATION NAVIGATION --- */}
+        {claims.length > itemsPerPage && (
+          <div className="pagination-wrapper">
+            <button
+              className="pagi-btn"
+              onClick={() => paginate(currentPage - 1)}
+              disabled={currentPage === 1}
+            >
+              Previous
+            </button>
+
+            <div className="page-numbers">
+              {[...Array(totalPages)].map((_, i) => (
+                <button
+                  key={i + 1}
+                  onClick={() => paginate(i + 1)}
+                  className={`page-num ${currentPage === i + 1 ? "active" : ""}`}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+
+            <button
+              className="pagi-btn"
+              onClick={() => paginate(currentPage + 1)}
+              disabled={currentPage === totalPages}
+            >
+              Next
+            </button>
+          </div>
+        )}
 
       {/* --- APPROVAL MODAL --- */}
       {showApproveModal && (
