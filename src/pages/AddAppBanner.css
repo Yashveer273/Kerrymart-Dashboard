@@ -1,0 +1,126 @@
+.banner-page-container {
+    padding: 2rem;
+    min-height: 100vh;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+.banner-header-wrapper {
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title-border { border-left: 4px solid #6366f1; padding-left: 1.25rem; }
+.header-main-title { font-size: 1.875rem; font-weight: 900; color: #fff; text-transform: uppercase; }
+.header-sub-title { color: #94a3b8; font-size: 0.875rem; }
+
+.slots-counter-card { display: flex; align-items: center; gap: 0.75rem; background: #1e293b; padding: 0.5rem 1rem; border-radius: 1rem; border: 1px solid #334155; }
+.slots-icon-box { color: #818cf8; }
+.slots-label { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+.slots-value { font-size: 1.125rem; font-weight: 900; color: #fff; }
+
+.config-form-card {
+    flex: 1;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 2rem;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.form-header-group { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
+.plus-icon-box { height: 2rem; width: 2rem; border-radius: 0.5rem; background: #fbbf24; display: flex; align-items: center; justify-content: center; color: #0f172a; }
+.form-title { font-size: 1.25rem; font-weight: 900; color: #fff; text-transform: uppercase; }
+
+.input-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.input-label { font-size: 11px; font-weight: 900; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; }
+
+.registry-input {
+    width: 100%;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+.registry-input:focus { border-color: #6366f1; }
+
+.custom-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+}
+
+.source-toggle-btn { background: none; border: none; color: #818cf8; font-size: 10px; font-weight: 800; text-transform: uppercase; cursor: pointer; text-decoration: underline; }
+.upload-box-dashed { border-style: dashed !important; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; background: rgba(99, 102, 241, 0.05); min-height: 52px; }
+.file-hidden-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.interaction-toggle-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem; border-radius: 1rem; font-weight: 900; font-size: 0.75rem; border: 2px solid transparent; cursor: pointer; transition: 0.3s;
+}
+.interaction-toggle-btn.active { background: #4f46e5; color: #fff; border-color: #818cf8; }
+.interaction-toggle-btn.static { background: #0f172a; color: #475569; border: 2px solid #334155; }
+
+.publish-submit-btn {
+    margin-top: 2rem; width: 100%; background: #6366f1; color: #fff; font-weight: 900; padding: 1.25rem; border-radius: 1.25rem; cursor: pointer; border: none; transition: 0.3s; box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+}
+.publish-submit-btn:hover { background: #4f46e5; transform: translateY(-2px); }
+
+.preview-sidebar-container { width: 400px; flex-shrink: 0; }
+.preview-card-sticky { position: sticky; top: 2rem; background: #1e293b; border: 1px solid #334155; border-radius: 2rem; padding: 2rem; }
+.preview-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+.status-ping { height: 8px; width: 8px; border-radius: 50%; background: #6366f1; animation: pulse-ping 1.5s infinite; }
+@keyframes pulse-ping { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+.preview-image-box { border-radius: 1.5rem; overflow: hidden; background: #0f172a; aspect-ratio: 16/10; border: 2px solid #334155; display: flex; align-items: center; justify-content: center; position: relative; }
+.preview-img-active { width: 100%; height: 100%; object-fit: cover; }
+.preview-placeholder { color: #334155; }
+.placeholder-icon-circle { height: 3.5rem; width: 3.5rem; border-radius: 50%; background: #0f172a; display: flex; align-items: center; justify-content: center; border: 1px solid #334155; }
+.preview-style-badge { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.6); color: #fff; font-size: 9px; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; }
+
+.preview-title-text { color: #fff; font-weight: 900; font-size: 1.5rem; margin: 0; }
+.preview-sub-text { color: #94a3b8; font-size: 0.875rem; margin-top: 5px; }
+.preview-promo-info { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.promo-icon-box { height: 3rem; width: 3rem; background: rgba(251, 191, 36, 0.1); border-radius: 1rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(251, 191, 36, 0.2); }
+.promo-label { font-size: 10px; color: #64748b; font-weight: 900; text-transform: uppercase; }
+.promo-value { font-size: 1.125rem; font-weight: 900; color: #fff; margin: 0; }
+
+.registry-table-container { margin-top: 4rem; background-color: #1e293b; border: 1px solid #334155; border-radius: 2rem; overflow: hidden; }
+.table-header-box { padding: 2rem; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 1rem; }
+.table-status-icon { height: 2.5rem; width: 2.5rem; border-radius: 0.75rem; background: rgba(99, 102, 241, 0.1); display: flex; align-items: center; justify-content: center; color: #818cf8; }
+.table-title { font-weight: 900; font-size: 1.25rem; color: #fff; text-transform: uppercase; }
+.empty-table-row { padding: 2rem; text-align: center; color: #64748b; font-size: 0.875rem; }
+.registry-table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+.table-sticky-thead th { position: sticky; top: 0; background: #0f172a; color: #475569; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15em; padding: 1.5rem 2rem; text-align: left; }
+.registry-row:hover { background: rgba(99, 102, 241, 0.03); }
+.table-img-box { height: 3.5rem; width: 7rem; border-radius: 1rem; overflow: hidden; border: 2px solid #334155; }
+.row-title { color: #fff; font-weight: 900; font-size: 0.95rem; margin: 0; }
+.row-type-badge { font-size: 9px; font-weight: 900; color: #6366f1; background: rgba(99, 102, 241, 0.1); padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+.row-promo-box { display: flex; align-items: center; gap: 0.5rem; color: #fbbf24; font-weight: 900; font-size: 0.8rem; }
+.row-uptime-box { display: flex; align-items: center; gap: 0.5rem; color: #64748b; font-family: monospace; font-size: 0.75rem; }
+.status-pill { font-size: 9px; font-weight: 900; padding: 4px 10px; border-radius: 20px; border: 1px solid transparent; }
+.status-pill.interactive { color: #10b981; border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.05); }
+.status-pill.static { color: #475569; border-color: #334155; background: #0f172a; }
+.row-delete-btn { color: #475569; background: none; border: none; cursor: pointer; transition: 0.3s; }
+.row-delete-btn:hover { color: #f43f5e; transform: scale(1.1); }
+
+.animate-spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (max-width: 1024px) {
+    .banner-header-wrapper { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .preview-sidebar-container { width: 100%; }
+    .preview-card-sticky { position: relative; top: 0; }
+}

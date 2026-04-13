@@ -114,7 +114,6 @@ const CustomersView = () => {
               <th style={{ width: "60px" }}>Profile</th>
               <th>Name & ID</th>
               <th>Contact</th>
-              <th>Referral</th>
               <th>IP</th>
               <th>Address</th>
               <th style={{ textAlign: "right" }}>Actions</th>
@@ -157,13 +156,6 @@ const CustomersView = () => {
                     <div className="contact-row">
                       <Phone size={12} /> {user.phone || "-"}
                     </div>
-                  </td>
-
-                  {/* Referral */}
-                  <td>
-                    <span className="mono-text">
-                      {user.referralCode || "-"}
-                    </span>
                   </td>
 
                   {/* IP/Loc */}

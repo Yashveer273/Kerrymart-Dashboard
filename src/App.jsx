@@ -14,6 +14,8 @@ import ClaimView from "./pages/ClaimView";
 import ReturnView from "./pages/ReturnView";
 import BannerManagement from "./pages/BannerManagement";
 import NotificationDashboard from "./pages/Notificationcontroller";
+import AddAppBanner from "./pages/AddAppBanner";
+import TicketSystem from "./pages/TicketSystem";
 /* Placeholder Component */
 const Placeholder = ({ title }) => (
   <div
@@ -55,6 +57,8 @@ export default function App() {
         <Route path="security" element={<Placeholder title="Security" />} />
         <Route path="banner" element={<BannerManagement />} />
         <Route path="notifications" element={<NotificationDashboard />} />
+        <Route path="slide" element={<AddAppBanner/>} />
+        <Route path="ticket" element={<TicketSystem />} />
       </Route>
     </Routes>
   );

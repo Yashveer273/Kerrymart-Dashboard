@@ -16,7 +16,8 @@ import {
   CornerUpLeft,
   RotateCcw,
   Layout,
-  BellDotIcon
+  BellDotIcon,
+  TicketIcon
 } from 'lucide-react';
 import kerrymartLogo from '../assets/kerrymart.png';
 import { useNavigate, useLocation } from "react-router-dom";
@@ -44,11 +45,13 @@ const SidebarContent = ({ closeMobileMenu }) => {
     { label: "Sale Analytics", path: "/shop", icon: ShoppingCart },
     { label: "Customers", path: "/customers", icon: Users },
     { label: "Banner", path: "/banner", icon: Layout},
+    { label: "Slide", path: "/slide", icon: LayoutDashboard },
     { label: "Notifcations", path: "/notifications", icon: BellDotIcon },
     { label: "Claim", path: "/claim", icon: ConeIcon },
     { label: "Returns", path: "/returns", icon: RotateCcw },
     { label: "Orders", path: "/orders", icon: ShoppingBag },
     { label: "Invoices", path: "/invoices", icon: FileText },
+    { label: "Ticket", path: "/ticket", icon: TicketIcon },
   ];
 
   const settingsItems = [
@@ -130,8 +133,10 @@ export const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
     { name: "Shop", path: "/shop" },
     { name: "Customers", path: "/customers" },
     { name: "Banner", path: "/banner" },
+    { name: "Slide", path: "/slide" },
     { name: "Orders", path: "/orders" },
     { name: "Invoices", path: "/invoices" },
+    { name: "Ticket", path: "/ticket" },
     { name: "Settings", path: "/settings" },
     { name: "Security", path: "/security" },
     

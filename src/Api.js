@@ -511,25 +511,25 @@ export const BannerManagementAPI = async (action, data = {}) => {
     return { success: false, message: error.message };
   }
 };
-// export const Notificationsend = async (payload) => {
-//   try {
-//     console.log("Sending Notification Payload:", payload);
+export const Notificationsend = async (payload) => {
+  try {
+    console.log("Sending Notification Payload:", payload);
 
-//     const res = await axios.post(`${BASE_URL}/api/send-notification`, payload, {
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//     });
+    const res = await axios.post(`${BASE_URL}/api/send-notification`, payload, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
-//     console.log("Notification API Response:", res.data);
+    console.log("Notification API Response:", res.data);
 
-//     return res.data;
-//   } catch (error) {
-//     console.error("Notification API Error:", error.response || error.message);
+    return res.data;
+  } catch (error) {
+    console.error("Notification API Error:", error.response || error.message);
 
-//     return {
-//       success: false,
-//       message: error.response?.data?.message || "Failed to send notification",
-//     };
-//   }
-// };
+    return {
+      success: false,
+      message: error.response?.data?.message || "Failed to send notification",
+    };
+  }
+};
